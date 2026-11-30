@@ -24,8 +24,8 @@ window.SITE = {
     // Bio da página 1 do PDF (ortografia revisada).
     bio: 'Me chamo Felipe Lima, tenho 22 anos e há mais de 5 anos venho me aprofundando em métodos orgânicos de crescimento, explorando todas as estratégias desenvolvidas para impulsionar vendas e atrair o público-alvo ideal.',
     // Foto recortada (fundo transparente) usada no topo.
-    foto: 'assets/fotos/felipe-recorte.webp',
-    fotoAlt: 'Felipe Lima, em preto e branco, com o rosto em movimento',
+    foto: 'assets/fotos/felipe.webp',
+    fotoAlt: 'Retrato de Felipe Lima em preto e branco, de camiseta preta',
   },
 
   contato: {

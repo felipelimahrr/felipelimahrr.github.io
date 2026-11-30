@@ -322,7 +322,7 @@
   function placeOrbit() {
     // no celular o anel é mais largo e mais baixo
     const phone = isPhone();
-    const geo = phone ? { cy: 56, rx: 40, ry: 34 } : { cy: 56, rx: 33, ry: 41 };
+    const geo = phone ? { cy: 56, rx: 42, ry: 34 } : { cy: 56, rx: 33, ry: 41 };
     const W = hero.offsetWidth;
     const H = hero.offsetHeight;
     const cx = 0.5 * W;
@@ -336,10 +336,17 @@
     ellipse.setAttribute('rx', rx);
     ellipse.setAttribute('ry', ry);
 
-    // O que os itens nunca podem cobrir: o nome, o "Video Maker & Creator", os botões e a barra.
+    // O rosto, medido em proporção da foto (centralizada e encostada embaixo).
+    const photo = $('.hero__photo');
+    const pw = photo.offsetWidth;
+    const ph = photo.offsetHeight;
+    const face = { l: cx + (0.32 - 0.5) * pw, t: H - ph, r: cx + (0.745 - 0.5) * pw, b: H - ph + 0.42 * ph };
+
+    // O que os itens nunca podem cobrir: o rosto, o nome, o "Video Maker & Creator", os botões e a barra.
     const blocked = [
       heroBox($('.hero__name')), heroBox($('.hero__role')), heroBox($('.hero__cta')), heroBox($('.hero__scroll')),
       { l: 0, t: 0, r: W, b: navH() + 8 },
+      face,
     ].filter(Boolean);
     const vw = document.documentElement.clientWidth;
     const angles = phone ? ANGLES_PHONE : ANGLES_DESK;

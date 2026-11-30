@@ -4,6 +4,7 @@ assets/videos/Alphaville editado.mp4
 
 # Foto original (o site usa felipe-recorte.webp)
 assets/fotos/EU hero.png
+assets/fotos/EU hero 2.jpg
 
 # Material de referência e arquivos de trabalho
 referencia/
@@ -16,3 +17,6 @@ referencia/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Briefing de cliente (não vai para o site)
+briefing-marla/
