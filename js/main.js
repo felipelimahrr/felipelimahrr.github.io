@@ -47,14 +47,12 @@
   photo.src = SITE.pessoa.foto;
   photo.alt = SITE.pessoa.fotoAlt;
 
-  // Menu: barra, celular e o anel ao redor da foto.
+  // Menu: barra e celular.
   const linksBox = $('[data-menu-links]');
   const menuList = $('[data-menu-list]');
-  const orbit = $('[data-orbit]');
-  SITE.menu.forEach((m) => {
+    SITE.menu.forEach((m) => {
     linksBox.append(el('a', { href: m.alvo, text: m.rotulo }));
     menuList.append(el('li', {}, el('a', { href: m.alvo, text: m.rotulo })));
-    orbit.append(el('a', { href: m.alvo, text: m.rotulo, tabindex: '-1' }));
   });
 
   /* ---------- Mídia: vídeo (toca no hover / na rolagem) ---------- */
@@ -301,140 +299,16 @@
     $$('.case').forEach((s) => cio.observe(s));
   }
 
-  /* ---------- Anel do menu ao redor da foto ---------- */
-  // Ângulos (graus, sentido horário a partir da direita) de cada item sobre a elipse.
-  const ANGLES_DESK = [236, 168, 304, 12, 52];
-  // no celular: dois de cada lado do anel (abaixo do nome) e um embaixo; o texto fica do lado de dentro
-  const ANGLES_PHONE = [192, 160, 348, 20, 115];
-  const INSIDE_PHONE = [true, true, true, true, true];
-  const orbitLinks = $$('a', orbit);
-  const ellipse = $('.orbit-line');
-
-  // Caixa de um elemento do topo, medida sem as animações (offset ignora transform).
-  function heroBox(node, pad = 10) {
-    if (!node || !node.offsetParent) return null;
-    const ty = parseFloat((getComputedStyle(node).translate || '0 0').split(' ')[1]) || 0;
-    const top = node.offsetTop + ty;
-    return { l: node.offsetLeft - pad, t: top - pad, r: node.offsetLeft + node.offsetWidth + pad, b: top + node.offsetHeight + pad };
-  }
-  const hits = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
-
-  function placeOrbit() {
-    // no celular o anel é mais largo e mais baixo
-    const phone = isPhone();
-    const geo = phone ? { cy: 56, rx: 42, ry: 34 } : { cy: 56, rx: 33, ry: 41 };
-    const W = hero.offsetWidth;
-    const H = hero.offsetHeight;
-    const cx = 0.5 * W;
-    const cy = (geo.cy / 100) * H;
-    const rx = (geo.rx / 100) * W;
-    const ry = (geo.ry / 100) * H;
-    // o SVG usa as medidas reais em pixels, para o traço ser desenhado por inteiro
-    ellipse.ownerSVGElement.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    ellipse.setAttribute('cx', cx);
-    ellipse.setAttribute('cy', cy);
-    ellipse.setAttribute('rx', rx);
-    ellipse.setAttribute('ry', ry);
-
-    // O rosto, medido em proporção da foto (centralizada e encostada embaixo).
-    const photo = $('.hero__photo');
-    const pw = photo.offsetWidth;
-    const ph = photo.offsetHeight;
-    const face = { l: cx + (0.32 - 0.5) * pw, t: H - ph, r: cx + (0.745 - 0.5) * pw, b: H - ph + 0.42 * ph };
-
-    // O que os itens nunca podem cobrir: o rosto, o nome, o "Video Maker & Creator", os botões e a barra.
-    const blocked = [
-      heroBox($('.hero__name')), heroBox($('.hero__role')), heroBox($('.hero__cta')), heroBox($('.hero__scroll')),
-      { l: 0, t: 0, r: W, b: navH() + 8 },
-      face,
-    ].filter(Boolean);
-    const vw = document.documentElement.clientWidth;
-    const angles = phone ? ANGLES_PHONE : ANGLES_DESK;
-
-    orbitLinks.forEach((a, i) => {
-      const w = a.offsetWidth;
-      const h = a.offsetHeight;
-      const base = angles[i % angles.length];
-      const inside = phone && INSIDE_PHONE[i % INSIDE_PHONE.length];
-      let best = null;
-      // Procura, a partir do ângulo preferido, o ponto mais próximo do anel com espaço livre.
-      for (let step = 0; step <= 90 && !best; step += 3) {
-        for (const dir of step ? [-1, 1] : [1]) {
-          const t = ((base + dir * step) * Math.PI) / 180;
-          const outside = Math.cos(t) < 0;
-          const left = inside ? !outside : outside;
-          const px = cx + rx * Math.cos(t);
-          const py = cy + ry * Math.sin(t);
-          // o quadradinho fica exatamente sobre a linha
-          const x = left ? px - w + 3.5 : px - 3.5;
-          const box = { l: x, t: py - h / 2, r: x + w, b: py + h / 2 };
-          const onScreen = x >= 8 && x + w <= vw - 8 && box.t >= 0 && box.b <= H;
-          if (onScreen && !blocked.some((o) => hits(box, o))) { best = { x, y: box.t, left, box }; break; }
-        }
-      }
-      if (!best) {
-        // sem espaço livre: fica no ângulo preferido, dentro da tela
-        const t = (base * Math.PI) / 180;
-        const left = Math.cos(t) < 0;
-        const px = cx + rx * Math.cos(t);
-        const x = Math.min(Math.max(left ? px - w + 3.5 : px - 3.5, 8), vw - w - 8);
-        best = { x, y: cy + ry * Math.sin(t) - h / 2, left, box: { l: x, t: 0, r: x + w, b: 0 } };
-      }
-      blocked.push({ l: best.box.l - 8, t: best.box.t - 4, r: best.box.r + 8, b: best.box.b + 4 });
-      a.classList.toggle('is-left', best.left);
-      a.style.left = `${best.x}px`;
-      a.style.top = `${best.y}px`;
-    });
-  }
-  // Destino de cada item na barra (link correspondente, ou o botão "Menu" no celular).
-  function orbitTarget(i) {
-    const navLink = $$('a', linksBox)[i];
-    const r = navLink && navLink.offsetParent ? navLink.getBoundingClientRect() : toggle.getBoundingClientRect();
-    const a = orbitLinks[i];
-    const ar = { left: parseFloat(a.style.left), top: parseFloat(a.style.top), w: a.offsetWidth, h: a.offsetHeight };
-    // alinha o texto do item com o texto do link (o quadradinho some no caminho)
-    const textOffset = a.classList.contains('is-left') ? 0 : 17;
-    return { x: r.left - ar.left - textOffset, y: r.top + r.height / 2 - (ar.top + ar.h / 2) };
-  }
-
-  placeOrbit();
-  window.addEventListener('resize', placeOrbit);
-
   /* ---------- Movimento ---------- */
   const done = () => document.documentElement.classList.add('intro-done');
 
   if (!hasGsap || reduceMotion) {
     done();
-    orbit.remove();
     return;
   }
 
   const ST = window.ScrollTrigger;
   gsap.registerPlugin(ST);
-  nav.classList.add('is-orbiting');
-
-  // O menu sai do anel e sobe para a barra conforme a rolagem.
-  const orbitTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: hero,
-      start: 'top top',
-      end: () => `+=${hero.offsetHeight * 0.5}`,
-      scrub: 0.6,
-      invalidateOnRefresh: true,
-      onLeave: () => { nav.classList.remove('is-orbiting'); orbit.classList.add('is-gone'); },
-      onEnterBack: () => { nav.classList.add('is-orbiting'); orbit.classList.remove('is-gone'); },
-    },
-  });
-  orbitLinks.forEach((a, i) => {
-    orbitTl.to(a, { x: () => orbitTarget(i).x, y: () => orbitTarget(i).y, ease: 'power2.inOut', duration: 1 }, i * 0.04);
-  });
-  orbitTl.to(orbitLinks, { opacity: 0, duration: 0.2, ease: 'none' }, 0.9);
-  orbitTl.to('.hero__orbit', { opacity: 0, ease: 'none', duration: 0.7 }, 0);
-  ST.addEventListener('refreshInit', placeOrbit);
-
-  // Profundidade no topo: o nome sobe mais devagar que a foto.
-  gsap.to('.hero__name', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to(photo, { scale: 0.94, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
 
   // Títulos: cada palavra sobe dentro de uma máscara.
   function splitWords(node) {
@@ -509,12 +383,10 @@
   const slabs = $$('.slab', introMark);
   const navMark = $('.nav__mark');
   const nameChars = splitChars($('.hero__name'));
-  const heroBits = $$('.hero__role, .hero__cta, .hero__scroll');
+  const heroBits = $$('.hero__lead, .hero__support, .hero__cta');
 
   if (lenis) lenis.stop();
   gsap.set(navMark, { opacity: 0 });
-  gsap.set(ellipse, { strokeDashoffset: 1 });
-  gsap.set(orbitLinks, { opacity: 0 });
 
   const tl = gsap.timeline();
   window.__flIntro = tl;
@@ -553,11 +425,8 @@
       { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 190%)' },
       { clipPath: 'polygon(0% 0%, 100% 0%, 100% -90%, 0% 0%)', duration: 1.25, ease: 'expo.inOut' }, 2.35)
     // 5. o topo entra
-    .from(photo, { yPercent: 8, scale: 1.04, opacity: 0, duration: 1.6, ease: 'expo.out' }, 2.75)
+    .from(photo, { scale: 1.06, opacity: 0, duration: 1.6, ease: 'expo.out' }, 2.75)
     .from(nameChars, { yPercent: 100, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.035 }, 2.7)
-    .to(ellipse, { strokeDashoffset: 0, duration: 1.8, ease: 'expo.inOut' }, 2.8)
-    .from('.hero__diag', { scaleX: 0, duration: 1.4, ease: 'expo.inOut' }, 3.0)
-    .to(orbitLinks, { opacity: 1, duration: 0.8, ease: 'power2.out', stagger: 0.08 }, 3.2)
     .from(heroBits, { y: 16, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08 }, 3.2)
     .from('.nav__name, .nav__links, .nav__cta, .nav__toggle', { y: -10, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.05 }, 3.1)
     .from('.nav__line', { scaleX: 0, duration: 1.3, ease: 'expo.inOut' }, 3.0)
@@ -569,5 +438,5 @@
   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, skip, { once: true, passive: true }));
 
   sectionReveals();
-  window.addEventListener('load', () => { placeOrbit(); ST.refresh(); });
+  window.addEventListener('load', () => ST.refresh());
 })();

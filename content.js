@@ -23,9 +23,9 @@ window.SITE = {
     cargo: 'Video Maker & Creator',
     // Bio da página 1 do PDF (ortografia revisada).
     bio: 'Me chamo Felipe Lima, tenho 22 anos e há mais de 5 anos venho me aprofundando em métodos orgânicos de crescimento, explorando todas as estratégias desenvolvidas para impulsionar vendas e atrair o público-alvo ideal.',
-    // Foto recortada (fundo transparente) usada no topo.
-    foto: 'assets/fotos/felipe.webp',
-    fotoAlt: 'Retrato de Felipe Lima em preto e branco, de camiseta preta',
+    // Foto do topo (com o fundo), ocupa o lado direito da tela.
+    foto: 'assets/fotos/felipe-setup.webp',
+    fotoAlt: 'Felipe Lima sentado à mesa de trabalho, em preto e branco',
   },
 
   contato: {
@@ -36,7 +36,7 @@ window.SITE = {
     instagramUrl: 'https://www.instagram.com/ofelipesm/',
   },
 
-  // Itens do menu. No topo eles ficam ao redor da foto; ao rolar, sobem para a barra.
+  // Itens do menu da barra do topo.
   menu: [
     { rotulo: 'Sobre', alvo: '#sobre' },
     { rotulo: 'Serviços', alvo: '#servicos' },
@@ -46,8 +46,11 @@ window.SITE = {
   ],
 
   topo: {
+    // Frase principal: uma linha por item.
+    frase1: 'Vídeo que atrai.',
+    frase2: 'Sistema que organiza.',
+    apoio: 'Da câmera ao painel, tudo feito sob medida.',
     botao: 'Chamar no WhatsApp',
-    rolar: 'Role para ver',
   },
 
   sobre: {

@@ -22,7 +22,7 @@
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/lexend-exa-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fotos/felipe.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/fotos/felipe-setup.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -87,21 +87,16 @@
   </div>
 
   <main id="conteudo">
-    <!-- 1. Topo: foto, nome e o menu ao redor -->
+    <!-- 1. Topo: foto integrada à direita, nome e chamada à esquerda -->
     <section class="hero" id="topo" aria-label="Apresentação">
-      <h1 class="hero__name" data-text="pessoa.nome"></h1>
-      <svg class="hero__orbit" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <ellipse class="orbit-line" cx="50" cy="56" rx="33" ry="41" pathLength="1"/>
-      </svg>
-      <span class="hero__diag" aria-hidden="true"></span>
-      <img class="hero__photo" data-hero-photo src="assets/fotos/felipe.webp" alt="Retrato de Felipe Lima em preto e branco, de camiseta preta" width="974" height="1300" fetchpriority="high">
-      <p class="hero__role" data-text="pessoa.cargo"></p>
-      <a class="btn btn--accent hero__cta" data-wa href="#"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-text="topo.botao"></span></a>
-      <a class="hero__scroll" href="#sobre"><span data-text="topo.rolar"></span><svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      <img class="hero__photo" data-hero-photo src="assets/fotos/felipe-setup.webp" alt="Felipe Lima sentado à mesa de trabalho, em preto e branco" width="1086" height="1448" fetchpriority="high">
+      <div class="hero__text">
+        <h1 class="hero__name" data-text="pessoa.nome"></h1>
+        <p class="hero__lead"><span data-text="topo.frase1"></span> <span data-text="topo.frase2"></span></p>
+        <p class="hero__support" data-text="topo.apoio"></p>
+        <a class="btn btn--accent hero__cta" data-wa href="#"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-text="topo.botao"></span></a>
+      </div>
     </section>
-
-    <!-- Menu ao redor da foto (sobe para a barra ao rolar) -->
-    <nav class="orbit" aria-label="Seções em destaque" data-orbit></nav>
 
     <!-- 2. Sobre + serviços -->
     <section class="about section" id="sobre" aria-labelledby="sobre-titulo">
