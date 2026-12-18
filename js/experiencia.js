@@ -93,7 +93,7 @@
     const figs = $$('.gallery figure', body);
     const card = make('div', 'cb');
     const posts = make('div', 'cb__posts');
-    const MAX = 6;
+    const MAX = isPhone() ? 5 : 6; // celular: grade de 3 com o aparelho, fecha em linhas cheias
     figs.forEach((f, i) => { f.className = 'cb__post'; if (i >= MAX) f.hidden = true; posts.append(f); });
     if (figs.length > MAX) figs[MAX - 1].dataset.more = `+${figs.length - MAX + 1}`;
     posts.style.setProperty('--cols', figs.length > 4 ? 3 : 2);
@@ -102,7 +102,7 @@
     // nunca maior que o print original
     const imgs = figs.map((f) => $('img', f)).filter(Boolean);
     const tile = () => { const ws = imgs.map((im) => im.naturalWidth).filter(Boolean); if (ws.length) { posts.style.setProperty('--tile', `${Math.min(...ws)}px`); if (ST) ST.refresh(); } };
-    imgs.forEach((im) => { im.loading = 'eager'; if (im.complete) tile(); else im.addEventListener('load', tile, { once: true }); });
+    if (!isPhone()) imgs.forEach((im) => { im.loading = 'eager'; if (im.complete) tile(); else im.addEventListener('load', tile, { once: true }); });
     const shown = figs.filter((f) => !f.hidden);
     if (!motion || !phone || !shown.length) return;
     // distância de cada postagem até o centro do celular (offsets ignoram as transformações)

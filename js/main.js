@@ -373,7 +373,23 @@
       return ready;
     };
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(screen);
-    if ('IntersectionObserver' in window) {
+    // Celular: cada demo é um sistema inteiro em 1440×900. Várias abertas ao mesmo tempo
+    // esgotam a memória de vídeo e a tela fica branca/preta. Só carrega ao tocar e
+    // descarrega quando a janela sai da tela.
+    let unloading = false;
+    const unload = () => {
+      if (!frame) return;
+      unloading = true;
+      if (tour) { const t = tour; tour = null; t.stop(); }
+      unloading = false;
+      $$('.tour-end', screen).forEach((b) => b.remove());
+      frame.remove();
+      frame = null; ready = null;
+      screen.classList.remove('is-live', 'is-started', 'is-active', 'is-touring');
+    };
+    if (isPhone() && 'IntersectionObserver' in window) {
+      new IntersectionObserver((en) => { if (!en[0].isIntersecting) unload(); }, { rootMargin: '150px 0px' }).observe(screen);
+    } else if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((en) => {
         if (en[0].isIntersecting) { io.disconnect(); load(); }
       }, { rootMargin: '400px 0px' });
@@ -397,6 +413,7 @@
         host: screen, frame, W: DEMO_W, H: DEMO_H, steps: p.tour, maxZoom: isPhone() ? 3.4 : 1.7,
         onEnd: () => {
           tour = null;
+          if (unloading || !frame) return;
           fit();
           // no celular a janela é pequena para mexer: explorar abre em tela cheia
           const onExplore = isPhone() ? () => openDemo(p, full, false) : explore;

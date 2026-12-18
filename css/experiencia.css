@@ -204,3 +204,26 @@ html.has-cursor .reel { cursor: none; }
 .cb { padding-top: clamp(48px, 4.2vw, 64px); }
 .hud__rec, .hud__fmt { padding: 5px 8px; border-radius: 4px; background: rgba(15,16,16,.72); }
 .hud__rec { bottom: 0; } .hud__fmt { top: 0; }
+
+/* Celular: menos camadas pesadas (evita tela branca/preta ao rolar) */
+.grain { animation-play-state: paused; }
+html.in-video .grain { animation-play-state: running; }
+@media (max-width: 760px) {
+  .v2 .demo.is-building, .v2 .demo.is-built { filter: none; }
+  .codebg__col { will-change: auto; }
+}
+
+/* Celular: case em grade de perfil, celular e postagens do mesmo tamanho, texto inteiro em cima */
+@media (max-width: 760px) {
+  .cb { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 52px 14px 14px; align-items: start; }
+  .cb .case__info { grid-column: 1 / -1; grid-row: 1; margin-bottom: 14px; }
+  .cb .phone { width: auto; aspect-ratio: 9 / 16; padding: 3px; border-radius: 12px; }
+  .cb .phone::before { display: none; }
+  .cb .phone .media { border-radius: 9px; }
+  .cb .phone .media__tag { display: none; }
+  .cb .phone .media__play { right: 6px; bottom: 6px; padding: 6px; }
+  .cb .phone .media__play span { display: none; }
+  .cb__posts { display: contents; }
+  .cb__post { aspect-ratio: 9 / 16; border-radius: 8px; }
+  .cb__post[data-more]::after { font-size: 1.125rem; }
+}
