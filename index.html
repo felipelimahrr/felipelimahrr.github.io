@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Felipe Lima — Video Maker &amp; Creator</title>
-  <meta name="description" content="Portfólio de Felipe Lima (@ofelipesm), video maker e creator. Vídeos para empresas, experts e marcas nas redes sociais.">
+  <title>Felipe Lima — Video Maker &amp; Creator IA</title>
+  <meta name="description" content="Portfólio de Felipe Lima (@felipelima.ai), video maker e creator de IA. Vídeos, sites e sistemas sob medida para empresas e marcas.">
   <meta name="theme-color" content="#1f2020">
-  <meta property="og:title" content="Felipe Lima — Video Maker & Creator">
-  <meta property="og:description" content="Vídeos para empresas, experts e marcas nas redes sociais. Veja os cases e chame no WhatsApp.">
+  <meta property="og:title" content="Felipe Lima — Video Maker & Creator IA">
+  <meta property="og:description" content="Vídeos, sites e sistemas sob medida. Veja os trabalhos e chame no WhatsApp.">
   <meta property="og:image" content="https://felipelimahrr.github.io/assets/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Felipe Lima, Video Maker &amp; Creator">
+  <meta property="og:image:alt" content="Felipe Lima, Video Maker &amp; Creator IA">
   <meta property="og:url" content="https://felipelimahrr.github.io/">
   <meta property="og:site_name" content="Felipe Lima">
   <meta property="og:locale" content="pt_BR">
@@ -24,6 +24,7 @@
   <link rel="preload" href="assets/fonts/lexend-exa-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fotos/felipe-setup.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/experiencia.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -91,6 +92,7 @@
     <section class="hero" id="topo" aria-label="Apresentação">
       <img class="hero__photo" data-hero-photo src="assets/fotos/felipe-setup.webp" alt="Felipe Lima sentado à mesa de trabalho, em preto e branco" width="1086" height="1448" fetchpriority="high">
       <div class="hero__text">
+        <a class="hero__news" data-news href="#lab"><span class="hero__news-tag" data-text="topo.novidade.selo"></span><span class="hero__news-text" data-text="topo.novidade.texto"></span></a>
         <h1 class="hero__name" data-text="pessoa.nome"></h1>
         <p class="hero__lead"><span data-text="topo.frase1"></span> <span data-text="topo.frase2"></span></p>
         <p class="hero__support" data-text="topo.apoio"></p>
@@ -98,7 +100,7 @@
       </div>
     </section>
 
-    <!-- 2. Sobre + serviços -->
+    <!-- 2. Sobre -->
     <section class="about section" id="sobre" aria-labelledby="sobre-titulo">
       <div class="wrap about__grid">
         <div class="section__head">
@@ -106,48 +108,88 @@
           <h2 class="h2" id="sobre-titulo" data-text="sobre.titulo"></h2>
         </div>
         <div class="about__body">
-          <p class="statement" data-text="pessoa.bio"></p>
-          <div class="services" id="servicos">
-            <h3 class="services__title" data-text="servicos.titulo"></h3>
-            <ul class="services__list" data-services></ul>
+          <div class="about__text">
+            <div class="statement">
+              <p data-text="sobre.texto1"></p>
+              <p data-text="sobre.texto2"></p>
+            </div>
+            <a class="btn btn--accent about__cta" data-wa data-text="sobre.botao"></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Trabalhos em destaque -->
-    <section class="work section" id="trabalhos" aria-labelledby="trabalhos-titulo">
-      <div class="wrap">
-        <div class="section__head">
+    <!-- ÁREA 01 · Video Maker: abertura, vídeos, cases e números -->
+    <div class="area area--video" id="video">
+      <section class="chapter section" aria-labelledby="video-titulo">
+        <div class="wrap">
           <span class="line" aria-hidden="true"></span>
-          <h2 class="h2" id="trabalhos-titulo" data-text="trabalhos.titulo"></h2>
+          <div class="chapter__grid">
+            <div class="chapter__head">
+              <span class="chapter__num" data-text="video.numero"></span>
+              <h2 class="chapter__title" id="video-titulo" data-text="video.titulo"></h2>
+            </div>
+            <div class="chapter__body">
+              <p class="chapter__text" data-text="video.texto"></p>
+              <ul class="services__list" data-services="video"></ul>
+            </div>
+          </div>
         </div>
-        <ul class="work__grid" data-work></ul>
-      </div>
-    </section>
+      </section>
 
-    <!-- 4. Cases -->
-    <section class="cases section" id="cases" aria-labelledby="cases-titulo">
-      <div class="wrap">
-        <div class="section__head">
-          <span class="line" aria-hidden="true"></span>
-          <h2 class="h2" id="cases-titulo" data-text="cases.titulo"></h2>
+      <section class="work section" id="trabalhos" aria-labelledby="trabalhos-titulo">
+        <div class="wrap">
+          <div class="section__head">
+            <span class="line" aria-hidden="true"></span>
+            <h3 class="h2" id="trabalhos-titulo" data-text="trabalhos.titulo"></h3>
+          </div>
+          <ul class="work__grid" data-work></ul>
+          <a class="btn btn--accent work__cta" data-wa data-text="trabalhos.botao"></a>
         </div>
-      </div>
-      <nav class="casenav" aria-label="Cases" data-casenav><ol class="casenav__list wrap" data-casenav-list></ol></nav>
-      <div class="wrap cases__list" data-cases></div>
-    </section>
+      </section>
 
-    <!-- 5. Resultados -->
-    <section class="results section" id="resultados" aria-labelledby="resultados-titulo">
-      <div class="wrap">
-        <div class="section__head">
-          <span class="line" aria-hidden="true"></span>
-          <h2 class="h2" id="resultados-titulo" data-text="resultados.titulo"></h2>
+      <section class="cases section" id="cases" aria-labelledby="cases-titulo">
+        <div class="wrap">
+          <div class="section__head">
+            <span class="line" aria-hidden="true"></span>
+            <h3 class="h2" id="cases-titulo" data-text="cases.titulo"></h3>
+          </div>
         </div>
-        <dl class="results__list" data-results></dl>
-      </div>
-    </section>
+        <nav class="casenav" aria-label="Cases" data-casenav><ol class="casenav__list wrap" data-casenav-list></ol></nav>
+        <div class="wrap cases__list" data-cases></div>
+      </section>
+
+      <section class="results section" aria-label="Video Maker em números">
+        <div class="wrap">
+          <dl class="results__list" data-results="video"></dl>
+        </div>
+      </section>
+    </div>
+
+    <!-- ÁREA 02 · Creator Lab: abertura de lançamento, sistemas e números -->
+    <div class="area area--lab" id="lab">
+      <section class="launch" aria-labelledby="lab-titulo">
+        <svg class="launch__mark" aria-hidden="true"><use href="#fl-mark"/></svg>
+        <div class="wrap launch__grid">
+          <div class="launch__head">
+            <p class="launch__meta"><span class="launch__badge" data-text="lab.selo"></span><span class="launch__num" data-text="lab.numero"></span></p>
+            <h2 class="launch__title" id="lab-titulo" data-text="lab.titulo"></h2>
+          </div>
+          <div class="launch__body">
+            <p class="launch__question" data-text="lab.chamada"></p>
+            <p class="launch__text" data-text="lab.texto"></p>
+            <ul class="services__list launch__services" data-services="lab"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab section" aria-label="Sistemas do Creator Lab">
+        <div class="wrap">
+          <div class="lab__list" data-lab></div>
+          <a class="btn btn--accent lab__cta" data-wa data-text="lab.botao"></a>
+        </div>
+      </section>
+    </div>
 
     <!-- 6. Final -->
     <section class="final" id="contato" aria-labelledby="final-titulo">
@@ -186,7 +228,7 @@
   </dialog>
 
   <noscript>
-    <p class="noscript">Este site precisa de JavaScript para mostrar os vídeos. Fale direto comigo no <a href="https://wa.me/5598970155479">WhatsApp (+55 98 97015-5479)</a> ou no <a href="https://www.instagram.com/ofelipesm/">Instagram @ofelipesm</a>.</p>
+    <p class="noscript">Este site precisa de JavaScript para mostrar os vídeos e os sistemas. Fale direto comigo no <a href="https://wa.me/5598970155479">WhatsApp (+55 98 97015-5479)</a> ou no <a href="https://www.instagram.com/felipelima.ai/">Instagram @felipelima.ai</a>.</p>
   </noscript>
 
   <script src="content.js"></script>
@@ -194,5 +236,6 @@
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/experiencia.js" defer></script>
 </body>
 </html>

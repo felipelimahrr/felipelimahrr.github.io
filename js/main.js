@@ -50,10 +50,23 @@
   // Menu: barra e celular.
   const linksBox = $('[data-menu-links]');
   const menuList = $('[data-menu-list]');
-    SITE.menu.forEach((m) => {
-    linksBox.append(el('a', { href: m.alvo, text: m.rotulo }));
-    menuList.append(el('li', {}, el('a', { href: m.alvo, text: m.rotulo })));
+  const menuLink = (m) => {
+    const a = el('a', { href: m.alvo, class: m.novo ? 'is-new' : null }, el('span', { text: m.rotulo }));
+    if (m.novo) a.append(el('span', { class: 'new-dot', 'aria-label': 'novidade' }));
+    return a;
+  };
+  SITE.menu.forEach((m) => {
+    linksBox.append(menuLink(m));
+    menuList.append(el('li', {}, menuLink(m)));
   });
+
+  // Faixa de novidade no topo.
+  const news = $('[data-news]');
+  const nv = SITE.topo.novidade;
+  if (news) {
+    if (nv && nv.texto) news.href = nv.alvo || '#lab';
+    else news.remove();
+  }
 
   /* ---------- Mídia: vídeo (toca no hover / na rolagem) ---------- */
   const players = [];
@@ -96,8 +109,327 @@
   }
 
   /* ---------- 2. Serviços ---------- */
-  const sl = $('[data-services]');
-  SITE.servicos.itens.forEach((s) => sl.append(el('li', { text: s })));
+  // Cada área tem os seus serviços e os seus números.
+  $$('[data-services]').forEach((ul) => {
+    ((SITE[ul.dataset.services] || {}).servicos || []).forEach((s) => ul.append(el('li', {}, [el('strong', { text: s.nome }), el('p', { text: s.beneficio })])));
+  });
+  $$('[data-results]').forEach((dl) => {
+    ((SITE[dl.dataset.results] || {}).resultados || []).forEach((r) => {
+      dl.append(el('div', { class: 'results__row' }, [el('dt', { text: r.numero }), el('dd', { text: r.texto })]));
+    });
+  });
+
+  /* ---------- Creator Lab ---------- */
+  // Cada sistema aparece numa janela com a demonstração rodando de verdade.
+  // "Ver demonstração" toca um passo a passo ao vivo: um cursor usa o sistema,
+  // a câmera aproxima de cada parte e a legenda explica. No fim, a pessoa explora sozinha.
+  // Tudo acontece na própria janela, no computador e no celular (no celular a câmera aproxima mais).
+  const DEMO_W = 1440;
+  const DEMO_H = 900;
+  const liveDemos = true;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const POINTER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5 12l-6.6 1.6 3.9 7.2-2.9 1.5-3.8-7.3L4 19.6z"/></svg>';
+
+  // Carrega (ou recarrega) a demo e espera ficar pronta.
+  function loadFrame(frame, src) {
+    return new Promise((resolve) => {
+      frame.addEventListener('load', () => resolve(), { once: true });
+      frame.src = src;
+    });
+  }
+
+  /* Motor do passo a passo. host = caixa onde a demo aparece; frame = iframe (mesmo site). */
+  function runTour({ host, frame, W, H, steps, maxZoom, onEnd }) {
+    const run = { off: false };
+    const ui = el('div', { class: 'tour' }, [
+      el('div', { class: 'tour__progress', 'aria-hidden': 'true' }, steps.filter((s) => s.legenda).map(() => el('i'))),
+      el('div', { class: 'tour__ring', 'aria-hidden': 'true' }),
+      el('div', { class: 'tour__cursor', 'aria-hidden': 'true' }),
+      el('div', { class: 'tour__bar' }, [
+        el('span', { class: 'tour__count' }),
+        el('p', { class: 'tour__caption', 'aria-live': 'polite' }),
+        el('button', { class: 'tour__skip', type: 'button', text: 'Pular' }),
+      ]),
+    ]);
+    const cursor = $('.tour__cursor', ui);
+    cursor.innerHTML = POINTER;
+    const ring = $('.tour__ring', ui);
+    const caption = $('.tour__caption', ui);
+    const count = $('.tour__count', ui);
+    const bars = $$('.tour__progress i', ui);
+    host.append(ui);
+    host.classList.add('is-touring');
+
+    const hw = () => host.clientWidth;
+    const hh = () => host.clientHeight;
+    const base = () => hw() / W;
+    let cam = { s: base(), tx: 0, ty: 0 };
+    const setCam = (c, instant) => {
+      cam = c;
+      frame.style.transition = instant ? 'none' : '';
+      frame.style.transform = `translate(${c.tx}px, ${c.ty}px) scale(${c.s})`;
+    };
+    setCam({ s: base(), tx: 0, ty: Math.min(0, (hh() - H * base()) / 2) }, true);
+    cursor.style.transform = `translate(${hw() * 0.62}px, ${hh() * 0.6}px)`;
+
+    const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+    const camFor = (r) => {
+      const s0 = base();
+      const s = clamp(Math.min((hw() * 0.86) / r.width, (hh() * 0.66) / r.height), s0, s0 * maxZoom);
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const tx = clamp(hw() / 2 - cx * s, hw() - W * s, 0);
+      const ty = H * s <= hh() ? (hh() - H * s) / 2 : clamp(hh() * 0.44 - cy * s, hh() - H * s, 0);
+      return { s, tx, ty };
+    };
+    const toHost = (r) => ({ x: cam.tx + r.left * cam.s, y: cam.ty + r.top * cam.s, w: r.width * cam.s, h: r.height * cam.s });
+
+    async function step(st) {
+      const win = frame.contentWindow;
+      const doc = frame.contentDocument;
+      if (st.acao === 'rodar') {
+        try { win.eval(st.codigo); } catch (e) { /* etapa opcional */ }
+        await wait(st.tempo || 400);
+        return;
+      }
+      const target = doc && doc.querySelector(st.alvo);
+      if (!target) return;
+      // rola só dentro da demo (scrollIntoView rolaria a página do site junto)
+      const r0 = target.getBoundingClientRect();
+      if (win.getComputedStyle(target).position !== 'fixed' && !target.closest('.ov, .modal-overlay, [role=dialog]')) {
+        win.scrollTo(0, Math.max(0, win.scrollY + r0.top + r0.height / 2 - win.innerHeight / 2));
+      }
+      await wait(260);
+      if (run.off) return;
+      const focus = (st.foco && doc.querySelector(st.foco)) || target; // a câmera enquadra o bloco; o cursor vai no alvo
+      setCam(camFor(focus.getBoundingClientRect()));
+      await wait(820);
+      if (run.off) return;
+      const box = toHost(target.getBoundingClientRect());
+      ring.style.transform = `translate(${box.x - 6}px, ${box.y - 6}px)`;
+      ring.style.width = `${box.w + 12}px`;
+      ring.style.height = `${box.h + 12}px`;
+      ring.classList.add('is-on');
+      const px = st.acao === 'clicar' ? box.x + box.w / 2 : box.x + box.w * 0.72;
+      const py = st.acao === 'clicar' ? box.y + box.h / 2 : box.y + Math.min(box.h * 0.4, 60);
+      cursor.style.transform = `translate(${px}px, ${py}px)`;
+      await wait(650);
+      if (run.off) return;
+      if (st.acao === 'clicar') {
+        cursor.classList.add('is-press');
+        await wait(160);
+        cursor.classList.remove('is-press');
+        try { target.click(); } catch (e) { /* segue o passeio */ }
+      }
+      await wait(st.tempo || 2400);
+      ring.classList.remove('is-on');
+    }
+
+    async function play() {
+      let n = 0;
+      const total = bars.length;
+      for (const st of steps) {
+        if (run.off) return;
+        if (st.legenda) {
+          bars.forEach((b, i) => b.classList.toggle('is-done', i < n));
+          if (bars[n]) bars[n].classList.add('is-now');
+          caption.textContent = st.legenda;
+          count.textContent = `${n + 1}/${total}`;
+          n += 1;
+        }
+        await step(st);
+      }
+      if (!run.off) finish();
+    }
+
+    function finish() {
+      if (run.off) return;
+      run.off = true;
+      ui.remove();
+      host.classList.remove('is-touring');
+      frame.style.transition = '';
+      frame.style.transform = '';
+      if (onEnd) onEnd();
+    }
+    $('.tour__skip', ui).addEventListener('click', finish);
+    play();
+    return { stop: finish };
+  }
+
+  // Tela final: explorar sozinho ou ver de novo.
+  function endScreen(host, { onExplore, onReplay }) {
+    const box = el('div', { class: 'tour-end' }, [
+      el('p', { class: 'tour-end__title', text: 'Agora é com você.' }),
+      el('p', { class: 'tour-end__text', text: 'O sistema está liberado: clique onde quiser.' }),
+      el('div', { class: 'tour-end__actions' }, [
+        el('button', { class: 'btn btn--accent', type: 'button', text: 'Explorar sozinho' }),
+        el('button', { class: 'btn btn--ghost', type: 'button', text: 'Ver de novo' }),
+      ]),
+    ]);
+    const [explore, replay] = $$('button', box);
+    explore.addEventListener('click', () => { box.remove(); onExplore(); });
+    replay.addEventListener('click', () => { box.remove(); onReplay(); });
+    host.append(box);
+    explore.focus({ preventScroll: true });
+  }
+
+  /* ---------- Tela cheia ---------- */
+  const demoDlg = el('dialog', { class: 'demo-modal', 'aria-label': 'Demonstração em tela cheia' }, [
+    el('div', { class: 'demo-modal__bar' }, [
+      el('span', { class: 'demo-modal__title' }),
+      el('span', { class: 'demo-modal__tag desc', text: 'Demonstração · dados fictícios' }),
+      el('button', { class: 'demo-modal__close', type: 'button', 'aria-label': 'Fechar demonstração' }, icon('i-close')),
+    ]),
+    el('div', { class: 'demo-modal__stage' }),
+  ]);
+  document.body.append(demoDlg);
+  const demoStage = $('.demo-modal__stage', demoDlg);
+  let demoReturn = null;
+  let modalTour = null;
+
+  // No celular a demo roda numa largura de computador e a câmera aproxima de cada parte.
+  async function modalWithTour(p) {
+    const W = Math.max(1100, demoStage.clientWidth);
+    const H = Math.round((W * demoStage.clientHeight) / demoStage.clientWidth);
+    const frame = el('iframe', { class: 'demo-modal__frame is-staged', title: `${p.nome}, demonstração` });
+    frame.style.width = `${W}px`;
+    frame.style.height = `${H}px`;
+    demoStage.replaceChildren(frame);
+    await loadFrame(frame, p.demo);
+    if (!demoDlg.open) return;
+    const start = () => {
+      modalTour = runTour({
+        host: demoStage, frame, W, H, steps: p.tour, maxZoom: 2.6,
+        onEnd: () => {
+          modalTour = null;
+          endScreen(demoStage, {
+            onExplore: () => { frame.classList.remove('is-staged'); frame.style.width = ''; frame.style.height = ''; },
+            onReplay: async () => { await loadFrame(frame, p.demo); if (demoDlg.open) start(); },
+          });
+        },
+      });
+    };
+    start();
+  }
+
+  function openDemo(p, from, withTour) {
+    demoReturn = from || null;
+    $('.demo-modal__title', demoDlg).textContent = p.nome;
+    if (typeof demoDlg.showModal === 'function') demoDlg.showModal(); else demoDlg.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
+    if (withTour && p.tour) modalWithTour(p);
+    else demoStage.replaceChildren(el('iframe', { src: p.demo, title: `${p.nome}, demonstração` }));
+  }
+  $('.demo-modal__close', demoDlg).addEventListener('click', () => demoDlg.close());
+  demoDlg.addEventListener('close', () => {
+    if (demoDlg.open) return; // já foi reaberta com outra demo
+    if (modalTour) { const t = modalTour; modalTour = null; t.stop(); }
+    demoStage.replaceChildren();
+    document.body.style.overflow = '';
+    if (lenis) lenis.start();
+    if (demoReturn) demoReturn.focus({ preventScroll: true });
+  });
+
+  /* ---------- Janela na página ---------- */
+  function demoWindow(p) {
+    const poster = (p.imagens || [])[0];
+    const screen = el('div', { class: 'demo__screen' }, [
+      poster ? el('img', { class: 'demo__poster', src: poster.src, alt: poster.alt || p.nome, loading: 'lazy', decoding: 'async', width: DEMO_W, height: DEMO_H }) : null,
+    ]);
+    const play = el('button', { class: 'demo__play', type: 'button' }, [
+      el('span', { class: 'demo__play-label', text: 'Ver demonstração' }),
+    ]);
+    screen.append(play);
+    const full = el('button', { class: 'demo__full', type: 'button' }, [el('span', { text: 'Tela cheia' }), el('span', { class: 'demo__full-ic', 'aria-hidden': 'true', text: '↗' })]);
+    const box = el('div', { class: 'demo' }, [
+      el('div', { class: 'demo__bar' }, [
+        el('span', { class: 'demo__dots', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]),
+        el('span', { class: 'demo__url', text: `${p.nome.toLowerCase()} · demonstração` }),
+        full,
+      ]),
+      screen,
+    ]);
+    full.addEventListener('click', () => openDemo(p, full, false));
+
+    if (!liveDemos || !p.demo) {
+      play.addEventListener('click', () => openDemo(p, play, true));
+      return box;
+    }
+
+    // Computador: a demo carrega quando a janela chega perto da tela.
+    let frame = null;
+    let ready = null;
+    let tour = null;
+    const fit = () => {
+      if (frame && !screen.classList.contains('is-touring')) frame.style.transform = `scale(${screen.clientWidth / DEMO_W})`;
+    };
+    const load = () => {
+      if (ready) return ready;
+      frame = el('iframe', { class: 'demo__frame', title: `${p.nome}, demonstração`, tabindex: '-1', width: DEMO_W, height: DEMO_H });
+      screen.prepend(frame);
+      fit();
+      ready = loadFrame(frame, p.demo).then(() => screen.classList.add('is-live'));
+      return ready;
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(screen);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((en) => {
+        if (en[0].isIntersecting) { io.disconnect(); load(); }
+      }, { rootMargin: '400px 0px' });
+      io.observe(screen);
+    } else load();
+
+    const explore = () => {
+      fit();
+      screen.classList.add('is-active');
+      frame.setAttribute('tabindex', '0');
+      frame.focus({ preventScroll: true });
+    };
+    const startTour = async (reload) => {
+      screen.classList.remove('is-active');
+      screen.classList.add('is-started');
+      frame && frame.setAttribute('tabindex', '-1');
+      await load();
+      if (reload) await loadFrame(frame, p.demo);
+      if (!p.tour) { explore(); return; }
+      tour = runTour({
+        host: screen, frame, W: DEMO_W, H: DEMO_H, steps: p.tour, maxZoom: isPhone() ? 3.4 : 1.7,
+        onEnd: () => {
+          tour = null;
+          fit();
+          // no celular a janela é pequena para mexer: explorar abre em tela cheia
+          const onExplore = isPhone() ? () => openDemo(p, full, false) : explore;
+          endScreen(screen, { onExplore, onReplay: () => startTour(true) });
+        },
+      });
+    };
+    play.addEventListener('click', () => startTour(false));
+    return box;
+  }
+
+  const labList = $('[data-lab]');
+  if (labList && SITE.lab) {
+    SITE.lab.itens.forEach((p, i) => {
+      const shots = el('div', { class: 'lab__demo' }, [
+        demoWindow(p),
+        el('p', { class: 'demo__hint desc', text: liveDemos
+          ? 'Dados fictícios. Veja o passo a passo e depois explore o sistema à vontade.'
+          : 'Dados fictícios. Toque para ver o passo a passo em tela cheia.' }),
+      ]);
+      labList.append(el('article', { class: 'lab__item' }, [
+        el('span', { class: 'line lab__rule', 'aria-hidden': 'true' }),
+        el('div', { class: 'lab__info' }, [
+          el('span', { class: 'lab__num', text: String(i + 1).padStart(2, '0') }),
+          el('h3', { class: 'lab__name', text: p.nome }),
+          p.selo ? el('span', { class: 'lab__tag', text: p.selo }) : null,
+          el('p', { class: 'lab__lead', text: p.frase }),
+          el('ul', { class: 'lab__points' }, (p.pontos || []).map((t) => el('li', { text: t }))),
+        ]),
+        shots,
+      ]));
+    });
+  }
 
   /* ---------- 3. Trabalhos ---------- */
   const workGrid = $('[data-work]');
@@ -135,12 +467,6 @@
       el('div', { class: 'case__body' }, [phone, gallery]),
       el('div', { class: 'case__info' }, [head, text]),
     ]));
-  });
-
-  /* ---------- 5. Resultados ---------- */
-  const rl = $('[data-results]');
-  SITE.resultados.itens.forEach((r) => {
-    rl.append(el('div', { class: 'results__row' }, [el('dt', { text: r.numero }), el('dd', { text: r.texto })]));
   });
 
   /* ---------- Vídeos: hover no desktop, rolagem no celular ---------- */
@@ -255,12 +581,16 @@
   const dock = $('[data-dock]');
   const hero = $('.hero');
   const finalSec = $('#contato');
+  const launchSec = $('.launch');
   function onScroll() {
     const y = window.scrollY;
     const heroH = hero.offsetHeight;
     nav.classList.toggle('is-solid', y > heroH * 0.45);
     const fr = finalSec.getBoundingClientRect();
     dock.classList.toggle('is-on', y > heroH * 0.85 && fr.top > window.innerHeight * 0.75);
+    // sobre a faixa vermelha do Creator Lab, o botão fica escuro para não sumir
+    const lr = launchSec ? launchSec.getBoundingClientRect() : null;
+    dock.classList.toggle('is-dark', !!lr && lr.top < window.innerHeight - 40 && lr.bottom > window.innerHeight - 90);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -273,7 +603,7 @@
         links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === `#${en.target.id}`));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['#sobre', '#trabalhos', '#cases', '#resultados'].forEach((id) => { const s = $(id); if (s) io.observe(s); });
+    ['#sobre', '#video', '#lab', '#contato'].forEach((id) => { const s = $(id); if (s) io.observe(s); });
 
     const caseLinks = $$('a', caseNav);
     const marker = el('span', { class: 'casenav__marker', 'aria-hidden': 'true' });
@@ -333,7 +663,7 @@
   const CLIP_TO = 'polygon(0% 0%, 160% 0%, 100% 100%, -60% 100%)';
 
   function sectionReveals() {
-    $$('.section__head .line, .case__rule, .case__top, .final__line').forEach((ln) => {
+    $$('.section__head .line, .chapter .wrap > .line, .case__rule, .case__top, .final__line').forEach((ln) => {
       gsap.from(ln, { scaleX: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: ln, start: 'top 90%' } });
     });
     $$('.section .h2, .final__title').forEach((h) => {
@@ -341,7 +671,22 @@
     });
 
     gsap.from('.statement', { y: 24, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.statement', start: 'top 85%' } });
-    gsap.from('.services__title, .services__list li', { y: 20, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: '.services', start: 'top 85%' } });
+    // Abertura das áreas: número, título grande e texto.
+    $$('.chapter, .launch').forEach((ch) => {
+      const trig = { trigger: ch, start: 'top 75%' };
+      gsap.from(splitWords($('.chapter__title, .launch__title', ch)), { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.06, scrollTrigger: trig });
+      gsap.from($$('.chapter__num, .launch__meta, .chapter__body > *, .launch__body > *', ch), { y: 22, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.15, scrollTrigger: trig });
+    });
+    const launchMark = $('.launch__mark');
+    if (launchMark) gsap.fromTo(launchMark, { yPercent: 8 }, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.launch', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+    // Creator Lab: texto sobe, telas abrem em diagonal.
+    $$('.lab__item').forEach((it) => {
+      const trig = { trigger: it, start: 'top 78%' };
+      gsap.from($('.lab__rule', it), { scaleX: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: trig });
+      gsap.from($$('.lab__info > *', it), { y: 18, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, scrollTrigger: trig });
+      gsap.fromTo($('.demo', it), { clipPath: CLIP_FROM }, { clipPath: CLIP_TO, duration: 1.2, ease: 'expo.inOut', delay: 0.15, scrollTrigger: trig, clearProps: 'clipPath' });
+    });
 
     // Trabalhos: os quatro vídeos abrem em diagonal, um após o outro.
     const tiles = $$('.work__item .media');
@@ -383,7 +728,7 @@
   const slabs = $$('.slab', introMark);
   const navMark = $('.nav__mark');
   const nameChars = splitChars($('.hero__name'));
-  const heroBits = $$('.hero__lead, .hero__support, .hero__cta');
+  const heroBits = $$('.hero__news, .hero__lead, .hero__support, .hero__cta');
 
   if (lenis) lenis.stop();
   gsap.set(navMark, { opacity: 0 });

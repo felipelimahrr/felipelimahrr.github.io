@@ -12,7 +12,7 @@ Static HTML/CSS (user's choice). No framework, no build step; must host on any s
 
 ## Users
 
-Business owners, experts and brands that need video for social media. Most open the site on a phone, arriving from WhatsApp or Instagram. They include professionals building a personal brand, mentors, clinics and local companies. They arrive from Instagram (@ofelipesm), WhatsApp links or referrals, evaluate whether Felipe's work is good enough to hire, and want to see real results before talking.
+Business owners, experts and brands that need video for social media. Most open the site on a phone, arriving from WhatsApp or Instagram. They include professionals building a personal brand, mentors, clinics and local companies. They arrive from Instagram (@felipelima.ai), WhatsApp links or referrals, evaluate whether Felipe's work is good enough to hire, and want to see real results before talking.
 
 ## Product Purpose
 
@@ -27,7 +27,7 @@ A creator who both films the material and knows how to make it grow organically:
 ## Operating Context
 
 - Visitors mostly come from Instagram, so many will be on mobile.
-- The site ends in two contact paths: WhatsApp (+55 98 97015-5479, https://wa.me/5598970155479) and Instagram (@ofelipesm).
+- The site ends in two contact paths: WhatsApp (+55 98 97015-5479, https://wa.me/5598970155479) and Instagram (@felipelima.ai).
 - The PDF was criticized for having no video: the site exists to show the work in motion from the first screen.
 - Content language is Brazilian Portuguese.
 - Clients appear to be largely in Maranhão (São Luís region), per the case descriptions; not confirmed as a targeting constraint.
@@ -49,7 +49,7 @@ A creator who both films the material and knows how to make it grow organically:
 - Thin white lines are part of the identity and should be used and animated.
 - Feel requested: cinematic, dark, premium, clean, with motion; must not look like a template or AI-made; do not copy the PDF slide layouts.
 
-- Name: Felipe Lima, handle **@ofelipesm**, monogram "FL" mark.
+- Name: Felipe Lima, handle **@felipelima.ai**, monogram "FL" mark.
 - Logo mark files: `assetslogo/7.png` (white mark + "VIDEO MAKER & CREATOR" wordmark), `assetslogo/10.png` (red mark), `assetslogo/12.png` (white mark). All on dark backgrounds.
 - Tagline in use: "Video Maker & Creator".
 - Closing line used in the PDF: "O próximo case pode ser o seu!"

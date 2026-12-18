@@ -1,5 +1,5 @@
 /* =====================================================================
-   CONTEÚDO DO SITE — Felipe Lima (@ofelipesm)
+   CONTEÚDO DO SITE — Felipe Lima (@felipelima.ai)
    ---------------------------------------------------------------------
    Este é o ÚNICO arquivo que você precisa editar.
    Troque os textos e os caminhos entre aspas. Não mude os nomes antes
@@ -19,10 +19,8 @@
 window.SITE = {
   pessoa: {
     nome: 'Felipe Lima',
-    handle: '@ofelipesm',
-    cargo: 'Video Maker & Creator',
-    // Bio da página 1 do PDF (ortografia revisada).
-    bio: 'Me chamo Felipe Lima, tenho 22 anos e há mais de 5 anos venho me aprofundando em métodos orgânicos de crescimento, explorando todas as estratégias desenvolvidas para impulsionar vendas e atrair o público-alvo ideal.',
+    handle: '@felipelima.ai',
+    cargo: 'Video Maker & Creator IA',
     // Foto do topo (com o fundo), ocupa o lado direito da tela.
     foto: 'assets/fotos/felipe-setup.webp',
     fotoAlt: 'Felipe Lima sentado à mesa de trabalho, em preto e branco',
@@ -33,16 +31,16 @@ window.SITE = {
     whatsappNumero: '5598970155479',
     whatsappExibicao: '+55 98 97015-5479',
     whatsappMensagem: 'Olá, Felipe! Vi seu portfólio e quero conversar sobre um projeto.',
-    instagramUrl: 'https://www.instagram.com/ofelipesm/',
+    instagramUrl: 'https://www.instagram.com/felipelima.ai/',
   },
 
   // Itens do menu da barra do topo.
   menu: [
     { rotulo: 'Sobre', alvo: '#sobre' },
-    { rotulo: 'Serviços', alvo: '#servicos' },
-    { rotulo: 'Trabalhos', alvo: '#trabalhos' },
-    { rotulo: 'Cases', alvo: '#cases' },
-    { rotulo: 'Resultados', alvo: '#resultados' },
+    { rotulo: 'Video Maker', alvo: '#video' },
+    // `novo: true` coloca o ponto vermelho de novidade ao lado do nome.
+    { rotulo: 'Creator Lab', alvo: '#lab', novo: true },
+    { rotulo: 'Contato', alvo: '#contato' },
   ],
 
   topo: {
@@ -51,25 +49,136 @@ window.SITE = {
     frase2: 'Sistema que organiza.',
     apoio: 'Da câmera ao painel, tudo feito sob medida.',
     botao: 'Chamar no WhatsApp',
+    // Faixa de novidade acima do nome. Para tirar, deixe `texto: ''`.
+    novidade: { selo: 'Novo', texto: 'Conheça o Creator Lab', alvo: '#lab' },
   },
 
   sobre: {
     titulo: 'Sobre mim',
+    texto1: 'Todo negócio tem uma história que merece ser vista. Foi contando histórias em vídeo que comecei, captando e editando para marcas e empresas.',
+    texto2: 'Hoje vou além da imagem. Com inteligência artificial, desenvolvo sites e sistemas para que o negócio que aparece bem também funcione bem.',
+    botao: 'Chamar no WhatsApp',
   },
 
-  servicos: {
-    titulo: 'Serviços',
-    // Os serviços do PDF, com vídeo em primeiro.
+  // ÁREA 01 — Video Maker: abertura, serviço e números. Os vídeos e os cases vêm logo abaixo.
+  video: {
+    numero: '01',
+    titulo: 'Video Maker',
+    texto: 'Quem passa pelo seu perfil decide rápido se fica. Veja como eu mostro o que cada negócio tem de melhor.',
+    servicos: [
+      { nome: 'Edição de vídeo, fotos e gravações', beneficio: 'Imagens que contam a sua história e fazem o público ficar para ver.' },
+    ],
+    // Números reais de produção. Não invente.
+    resultados: [
+      { numero: '+200', texto: 'vídeos entregues.' },
+      { numero: '+20', texto: 'projetos captados.' },
+    ],
+  },
+
+  // ÁREA 02 — Creator Lab, apresentado como novidade.
+  lab: {
+    numero: '02',
+    selo: 'Novo',
+    servicos: [
+      { nome: 'Sistemas com IA', beneficio: 'Painéis, automações e controles feitos sob medida, para a rotina pesar menos.' },
+      { nome: 'Sites e landing pages', beneficio: 'Um endereço com a cara do seu negócio, pensado para transformar visita em conversa.' },
+    ],
+    titulo: 'Creator Lab',
+    chamada: 'E se o seu negócio tivesse um sistema feito só para ele?',
+    texto: 'Toda rotina tem um trabalho que ninguém vê: a planilha que alguém alimenta, a ferramenta que some, o papel que se perde. É aí que eu entro: crio, com inteligência artificial, sistemas sob medida.',
+    botao: 'Quero um sistema para o meu negócio',
+    // Cada projeto: nome, `demo` (a demonstração que roda dentro do site), frase, três pontos e as imagens.
+    // A primeira imagem aparece enquanto a demonstração carrega e no celular.
+    // Para acrescentar um projeto, copie um bloco { ... } inteiro e troque os textos.
     itens: [
-      'Edição de vídeos, fotos e gravações',
-      'Gestão de redes sociais',
-      'Branding design',
-      'Planejamento estratégico',
+      {
+        nome: 'Painel de manutenções',
+        demo: 'demos/painel-manutencoes/index.html',
+        // Passo a passo automático. alvo = onde o cursor vai; acao: 'clicar', 'apontar' ou 'rodar'.
+        // foco (opcional) = o bloco que a câmera enquadra; legenda vazia mantém a anterior;
+        // tempo = quanto a etapa fica na tela (ms).
+        tour: [
+          { acao: 'clicar', alvo: '#refreshBtn', legenda: 'Um clique e o painel puxa as ordens de serviço do mês, sem digitação.', tempo: 2200 },
+          { acao: 'apontar', alvo: '.meta-hero', legenda: 'A meta do mês aparece pronta: quantas ordens fecharam e quanto falta.', tempo: 3200 },
+          { acao: 'apontar', alvo: '.type-grid', legenda: 'Preventivas, corretivas e instalações separadas, cada uma com o seu andamento.', tempo: 3200 },
+          { acao: 'apontar', alvo: '.card:has(#backlogTotal)', legenda: 'O que ficou aberto dos meses anteriores continua à vista.', tempo: 3000 },
+          { acao: 'apontar', alvo: '.cr', legenda: 'Os gráficos mostram o ritmo da equipe ao longo do mês.', tempo: 3000 },
+          { acao: 'apontar', alvo: '.card:has(#prazoContent)', legenda: 'E o tempo de resolução de cada tipo de ordem, pronto para a diretoria.', tempo: 3200 },
+        ],
+        selo: 'Demonstração',
+        frase: 'Horas digitando ordem por ordem, só para mostrar o que foi feito no mês. Agora o painel se atualiza sozinho.',
+        pontos: [
+          'Os dados saem do sistema e sobem direto para o painel',
+          'Pensado para mais de mil ordens de serviço por mês',
+          'A diretoria vê o mês pronto, sem planilha no meio do caminho',
+        ],
+        imagens: [
+          { src: 'assets/lab/painel-manutencoes/painel-manutencoes-1.png', alt: 'Painel de manutenções: meta do mês e ordens preventivas, corretivas e de instalação' },
+          { src: 'assets/lab/painel-manutencoes/painel-manutencoes-2.png', alt: 'Painel de manutenções: ordens em aberto' },
+          { src: 'assets/lab/painel-manutencoes/painel-manutencoes-3.png', alt: 'Painel de manutenções: gráficos e tempo de resolução' },
+        ],
+      },
+      {
+        nome: 'Controle de ferramentas',
+        demo: 'demos/controle-ferramentas/index.html#app',
+        tour: [
+          { acao: 'apontar', alvo: '.card.hero', legenda: 'Na tela inicial, o valor de todas as ferramentas: quanto está guardado e quanto está em campo.', tempo: 3200 },
+          { acao: 'apontar', alvo: '.alert.a-rd', legenda: 'Devolução atrasada aparece em destaque, antes de virar perda.', tempo: 2800 },
+          { acao: 'clicar', alvo: '#nav button:nth-child(2)', legenda: 'No acervo, cada ferramenta tem status, obra e responsável.', tempo: 2600 },
+          { acao: 'clicar', alvo: '[onclick^="etiqueta("]', legenda: 'Cada uma ganha uma etiqueta ligada à obra, ao contrato e ao colaborador.', tempo: 900 },
+          { acao: 'apontar', alvo: '.label', tempo: 2800 },
+          { acao: 'rodar', codigo: 'closeM()', tempo: 400 },
+          { acao: 'clicar', alvo: '.ph .btn-or', legenda: 'Para entregar, basta escolher a ferramenta, o colaborador e a obra.', tempo: 1200 },
+          { acao: 'clicar', alvo: '.pick label', foco: '.mod', tempo: 1000 },
+          { acao: 'clicar', alvo: '.mfoot .btn-or', foco: '.mod', legenda: 'O termo de entrega é gerado na hora…', tempo: 1400 },
+          { acao: 'rodar', codigo: 'autoSig()', tempo: 300 },
+          { acao: 'apontar', alvo: '.phone', legenda: '…e o colaborador assina no próprio celular, sem papel.', tempo: 2600 },
+          { acao: 'clicar', alvo: '[onclick^="assina("]', foco: '.phone', legenda: 'Pronto: termo assinado e guardado no sistema.', tempo: 2600 },
+        ],
+        selo: 'Demonstração',
+        frase: 'Ferramenta que some, ninguém sabe onde está nem com quem ficou. Aqui cada uma tem endereço e responsável.',
+        pontos: [
+          'Localização por etiqueta: obra, contrato e colaborador',
+          'Termo assinado no celular, sem papel',
+          'Valor total em estoque e últimas movimentações na tela inicial',
+        ],
+        imagens: [
+          { src: 'assets/lab/controle-ferramentas/controle-ferramentas-1.png', alt: 'Controle de ferramentas: valor em estoque, ferramentas em campo e devoluções atrasadas' },
+          { src: 'assets/lab/controle-ferramentas/controle-ferramentas-2.png', alt: 'Controle de ferramentas: etiqueta de uma ferramenta' },
+          { src: 'assets/lab/controle-ferramentas/controle-ferramentas-3.png', alt: 'Controle de ferramentas: termo de entrega assinado no celular' },
+        ],
+      },
+      {
+        nome: 'Felicitações automáticas',
+        demo: 'demos/felicitacoes/index.html',
+        tour: [
+          { acao: 'apontar', alvo: '.avisos', legenda: 'Todo dia, o sistema confere aniversários, datas comemorativas e avisos da equipe.', tempo: 3200 },
+          { acao: 'apontar', alvo: '.g2 > .sec:last-child', legenda: 'Quem faz aniversário nos próximos dias aparece aqui, com a contagem regressiva.', tempo: 3000 },
+          { acao: 'clicar', alvo: '#nav button:nth-child(5)', legenda: 'A mensagem e o horário do envio são definidos uma única vez.', tempo: 2400 },
+          { acao: 'apontar', alvo: '.art', legenda: 'A arte é gerada sozinha, com o nome de cada pessoa.', tempo: 2800 },
+          { acao: 'clicar', alvo: '#nav button:nth-child(1)', legenda: 'Na hora marcada, a automação roda sem ninguém apertar nada…', tempo: 700 },
+          { acao: 'clicar', alvo: '.topr .btn', tempo: 1500 },
+          { acao: 'apontar', alvo: '.chat', legenda: '…e a arte chega no grupo do WhatsApp da equipe, com a mensagem pronta.', tempo: 5200 },
+        ],
+        selo: 'Demonstração',
+        frase: 'Aniversário esquecido pesa no clima da equipe. Aqui a data é lembrada e a arte é postada sozinha.',
+        pontos: [
+          'Confere todo dia os aniversários e as datas comemorativas',
+          'Posta a arte com o nome da pessoa no grupo da equipe',
+          'Também serve para enviar avisos',
+        ],
+        imagens: [
+          { src: 'assets/lab/felicitacoes/felicitacoes-1.png', alt: 'Felicitações: avisos do dia e próximos aniversariantes' },
+          { src: 'assets/lab/felicitacoes/felicitacoes-2.png', alt: 'Felicitações: mensagem e prévia do cartão' },
+          { src: 'assets/lab/felicitacoes/felicitacoes-3.png', alt: 'Felicitações: arte postada no grupo da equipe' },
+        ],
+      },
     ],
   },
 
   trabalhos: {
     titulo: 'Trabalhos em destaque',
+    botao: 'Quero um vídeo assim',
     // Vídeos verticais. Tocam ao passar o mouse (no celular, ao rolar).
     // Clique abre em tela cheia, com som. `semSom: true` deixa o vídeo sempre mudo.
     itens: [
@@ -161,50 +270,13 @@ window.SITE = {
         proporcao: 225 / 300,
         imagens: [1, 2, 3, 4, 5, 6].map((n) => `assets/cases/esteticamarlapinho/${n}.webp`),
       },
-      {
-        id: 'csoebenezer',
-        nome: '@csoebenezer',
-        logo: '',
-        texto: [
-          'Com mais de 25 mil seguidores alcançados organicamente, do absoluto zero, foi feito o trabalho de identidade visual, recriando todo o design antigo da página.',
-          'A página teve gestão completa, com estratégias de posts: estático, carrossel e reels.',
-          'Também foram idealizados trends e quadros exclusivos para a página e a comunidade.',
-        ],
-        // Sem vídeo: o celular mostra a imagem do perfil.
-        celular: { video: '', imagem: 'assets/cases/csoebenezer/tela.webp', legenda: '@csoebenezer' },
-        formato: 'grade',
-        proporcao: 250 / 252,
-        imagens: [1, 2, 3, 4, 5, 6].map((n) => `assets/cases/csoebenezer/${n}.webp`),
-      },
-      {
-        id: 'upaondigital',
-        nome: '@upaondigital',
-        logo: '',
-        texto: [
-          'Nesta página, foi feita a identidade visual do zero, tendo o design como único foco do contrato, já que a marca ainda não tinha posicionamento no digital.',
-          'Também foram idealizados todos os posts: carrosséis, estáticos e reels.',
-        ],
-        celular: { video: '', imagem: 'assets/cases/upaondigital/tela.webp', legenda: '@upaondigital' },
-        formato: 'grade',
-        proporcao: 251 / 253,
-        imagens: [1, 2, 3, 4, 5, 6].map((n) => `assets/cases/upaondigital/${n}.webp`),
-      },
-    ],
-  },
-
-  resultados: {
-    titulo: 'Resultados',
-    // Números reais de produção (ex.: vídeos entregues, projetos gravados). Não invente.
-    itens: [
-      { numero: '+200', texto: 'vídeos entregues.' },
-      { numero: '+20', texto: 'projetos captados.' },
     ],
   },
 
   final: {
-    titulo: 'O próximo case pode ser o seu!',
-    texto: 'Me chama no WhatsApp e conta o que a sua marca precisa mostrar.',
-    botaoWhatsapp: 'Chamar no WhatsApp',
+    titulo: 'Pronto para o próximo passo?',
+    texto: 'Vídeo, site ou sistema: me chama no WhatsApp e conta o que você precisa.',
+    botaoWhatsapp: 'Conversar no WhatsApp',
     botaoInstagram: 'Ver o Instagram',
   },
 };

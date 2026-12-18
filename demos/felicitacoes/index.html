@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão de Felicitações · Demonstração</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat+Brush&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090d18;--pn:rgba(255,255,255,.035);--pn2:#0f1524;--ln:rgba(255,255,255,.07);--ln2:rgba(255,255,255,.12);--tx:#f1f5f9;--mut:#94a3b8;--dim:#64748b;
+  --bl:#3b82f6;--bl2:#2563eb;--rd:#ef4444;--am:#f59e0b;--gr:#10b981;--vi:#8b5cf6;--cy:#22d3ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;color:var(--tx);font:14px/1.45 Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(75% 55% at 0% 0%,rgba(59,130,246,.1),transparent 55%),radial-gradient(70% 55% at 100% 100%,rgba(239,68,68,.07),transparent 55%),var(--bg);background-attachment:fixed}
+body:before{content:"";position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--bl),var(--vi),var(--rd));z-index:50}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--tx)}
+svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.demo-badge{position:fixed;right:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(15,21,36,.85);border:1px solid var(--ln2);color:var(--mut);font-size:11px;letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.demo-badge i{width:6px;height:6px;border-radius:50%;background:var(--bl)}
+
+.side{position:fixed;inset:0 auto 0 0;width:240px;background:rgba(9,13,24,.92);border-right:1px solid var(--ln);display:flex;flex-direction:column;padding:18px 12px;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 6px 18px}
+.logo{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#1e3a8a,#3b82f6);box-shadow:0 8px 20px rgba(59,130,246,.3)}
+.logo svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand b{display:block;font-size:14px;font-weight:800;letter-spacing:.02em}
+.brand span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:11px;color:var(--mut);font-weight:500;margin-bottom:3px;border:1px solid transparent}
+.nav button:hover{color:var(--tx);background:rgba(255,255,255,.03)}
+.nav button.on{color:var(--tx);background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.3)}
+.nav em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;background:var(--rd);color:#fff;border-radius:999px;padding:1px 7px}
+.side .out{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px 12px;color:var(--dim);font-size:13px}
+
+.main{margin-left:240px}
+.top{position:sticky;top:0;z-index:10;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(9,13,24,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.top b{display:block;font-size:15px}.top small{color:var(--dim);font-size:12px;text-transform:capitalize}
+.topr{display:flex;gap:10px;align-items:center}
+.ib{position:relative;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--pn);border:1px solid var(--ln2)}
+.ib em{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--rd);font-size:10px;font-weight:700;font-style:normal;display:grid;place-items:center}
+.page{padding:26px 32px 80px;max-width:1240px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:16px}
+h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;font-weight:600;color:#fff;background:linear-gradient(180deg,var(--bl),var(--bl2));box-shadow:0 8px 22px rgba(37,99,235,.3)}
+.btn:hover{filter:brightness(1.08)}
+.btn-g{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:11px;background:var(--pn);border:1px solid var(--ln2);font-weight:500;font-size:13px}
+
+/* home */
+.avisos{padding:18px 20px;margin-bottom:16px}
+.avisos h3{font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.avisos h3 em{font-style:normal;font-size:11px;background:rgba(255,255,255,.08);border-radius:999px;padding:1px 8px}
+.av{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 14px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid var(--ln);border-left:3px solid;margin-bottom:8px;font-size:13px}
+.av:hover{background:rgba(255,255,255,.05)}
+.av span:last-child{margin-left:auto;color:var(--dim)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.k{padding:18px 20px;display:flex;justify-content:space-between}
+.k p{color:var(--mut);font-size:13px}
+.k b{display:block;font-size:30px;font-weight:800;margin:8px 0 0}
+.k small{color:var(--dim);font-size:12px}
+.k .ki{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.ring{display:flex;gap:16px;align-items:center}
+.g2{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}
+.sec{padding:20px 22px}
+.sec h3{font-size:15px;margin-bottom:18px;display:flex;justify-content:space-between}
+.sec h3 small{color:var(--dim);font-weight:500;font-size:12px}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;align-items:end;height:190px}
+.bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:11px;color:var(--mut)}
+.bars i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#3b82f6,#1e3a8a)}
+.bars div.now i{background:linear-gradient(180deg,#f87171,#b91c1c)}
+.bars span{color:var(--dim)}
+.pr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.pr:last-child{border:0}
+.ini{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(59,130,246,.15);color:#93c5fd;flex:none}
+.pr b{display:block;font-size:13px}.pr small{color:var(--dim);font-size:12px}
+.pr .d{margin-left:auto;text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}
+.pr .d b{font-size:15px;color:var(--tx)}
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:12px;font-weight:600;color:var(--mut);text-align:left;padding:12px 16px;border-bottom:1px solid var(--ln)}
+.tbl td{padding:10px 16px;border-bottom:1px solid var(--ln);font-size:13px}
+.tbl tr:last-child td{border:0}
+.tbl .nm{font-weight:700;font-size:12.5px;letter-spacing:.01em}
+.cell{height:32px;border-radius:9px;background:rgba(0,0,0,.25);border:1px solid var(--ln2);padding:0 10px;outline:none;width:100%}
+.tag{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-ok{color:#34d399;background:rgba(16,185,129,.1)}.t-vi{color:#c4b5fd;background:rgba(139,92,246,.14)}.t-rd{color:#fca5a5;background:rgba(239,68,68,.12)}.t-am{color:#fcd34d;background:rgba(245,158,11,.12)}.t-bl{color:#93c5fd;background:rgba(59,130,246,.14)}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.tools .cell{height:42px;border-radius:12px;max-width:none}
+.chips{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:12px;color:var(--mut)}
+input[type=checkbox]{accent-color:var(--bl);width:16px;height:16px}
+
+/* calendário */
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mo{padding:14px}
+.mo h4{text-align:center;font-size:13px;margin-bottom:8px}
+.mo h4 small{font-size:9px;background:var(--bl);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+.dg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:11px}
+.dg .w{color:var(--dim);font-size:9px}
+.dg button{aspect-ratio:1;border-radius:7px;color:var(--mut);font-size:11px;position:relative}
+.dg button:hover{background:rgba(255,255,255,.05)}
+.dg button.f{color:#fff;font-weight:700}
+.dg button.na:after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--am)}
+.dg button.hj{outline:1px solid var(--bl)}
+.leg{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--mut);margin-bottom:16px;flex-wrap:wrap}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* config */
+.cfg{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+.fld{margin-bottom:14px}.fld label{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
+textarea.cell{height:80px;padding:10px;resize:none;line-height:1.4}
+.prev{font-size:13px;color:var(--mut);background:rgba(255,255,255,.03);border:1px solid var(--ln);border-radius:11px;padding:10px 12px;margin-bottom:14px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* arte */
+.art{width:340px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(180deg,#fbfdff,#eaf3fc);color:#1e3a5f;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.art .ttl{position:absolute;top:26px;width:100%;text-align:center;font-family:"Caveat Brush",cursive;font-size:62px;letter-spacing:.06em;color:#1e3a5f}
+.art .nm{position:absolute;top:54%;width:100%;text-align:center;font-family:"Kalam",cursive;font-weight:700;font-size:30px;color:#1e3a5f}
+.art .tx{position:absolute;top:66%;left:12%;right:12%;text-align:center;font-family:"Kalam",cursive;font-size:12px;line-height:1.4;color:#334155}
+.art .ft{position:absolute;bottom:18px;width:100%;text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#64748b;font-weight:700}
+.art svg{position:absolute}
+
+/* conversa */
+.chat{width:340px;border-radius:30px;background:#000;padding:10px;border:1px solid #1f2937;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.chat .sc{border-radius:22px;overflow:hidden;background:#0b141a}
+.chat .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1f2c34}
+.chat .hd .gi{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#6366f1);display:grid;place-items:center;font-size:13px;font-weight:700}
+.chat .hd b{display:block;font-size:13px}.chat .hd small{font-size:11px;color:#8696a0}
+.chat .bd{height:470px;padding:14px 10px;display:flex;flex-direction:column;gap:8px;overflow:hidden;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.025) 0 2px,transparent 3px) 0 0/22px 22px,#0b141a}
+.bub{max-width:86%;background:#202c33;border-radius:10px;padding:6px 8px 4px;font-size:12.5px;color:#e9edef}
+.bub.me{align-self:flex-end;background:#005c4b}
+.bub small{display:block;text-align:right;font-size:10px;color:rgba(233,237,239,.55);margin-top:2px}
+.bub .who{font-size:11px;font-weight:700;color:#53bdeb;margin-bottom:2px}
+.bub .mini{transform:scale(.62);transform-origin:top left;width:340px;height:calc(425px*.62);margin-bottom:4px}
+.bub .mini .art{box-shadow:none}
+.day{align-self:center;font-size:11px;background:#182229;color:#8696a0;border-radius:7px;padding:3px 9px}
+
+.ov{position:fixed;inset:0;background:rgba(2,6,23,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.ov.open{display:flex}
+.mod{background:#0f1524;border:1px solid var(--ln2);border-radius:20px;padding:22px;max-height:94vh;overflow:auto}
+.mod h2{font-size:17px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:20px}
+.flow{display:flex;gap:28px;align-items:flex-start}
+.steps{width:260px}
+.st{display:flex;gap:10px;padding:10px 0;color:var(--dim);font-size:13px;transition:.3s}
+.st .n{width:24px;height:24px;border-radius:50%;border:1px solid var(--ln2);display:grid;place-items:center;font-size:11px;flex:none}
+.st.on{color:var(--tx)}.st.on .n{background:var(--bl);border-color:var(--bl);color:#fff}
+.st.ok .n{background:var(--gr);border-color:var(--gr);color:#fff}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:#111827;border:1px solid var(--ln2);padding:10px 16px;border-radius:12px;z-index:99;font-size:13px}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:1000px){.side{display:none}.main{margin-left:0}.kp{grid-template-columns:1fr 1fr}.g2,.cfg{grid-template-columns:1fr}.cal{grid-template-columns:1fr 1fr}.flow{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="demo-badge"><i></i>Demonstração</div>
+
+<aside class="side">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div><div><b>FELICITAÇÕES</b><span>Gestão de datas da equipe</span></div></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="out"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sair</div>
+</aside>
+
+<div class="main">
+  <header class="top"><div><b>Boa tarde 👋</b><small id="hoje"></small></div>
+    <div class="topr"><button class="btn" onclick="simular()"><svg class="i" viewBox="0 0 24 24"><path d="m5 3 14 9-14 9z"/></svg>Simular envio das 08:00</button><div class="ib"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><em>4</em></div></div></header>
+  <div class="page" id="page"></div>
+</div>
+
+<div class="ov" id="ov" onclick="if(event.target===this)closeM()"><div class="mod" id="mod"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- dados fictícios ---------- */
+let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const HOJE=new Date();HOJE.setHours(12,0,0,0);const Y=HOJE.getFullYear();
+const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const MESL=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const fd=d=>d.toLocaleDateString('pt-BR');
+const NOMES=['Adriana Costa Lima','Alan Ferreira Sousa','Aline Batista Rocha','Amanda Ribeiro Nunes','André Luiz Prado','Beatriz Moura Campos','Bruno Henrique Dias','Caio Martins Teles','Camila Andrade Paiva','Carlos Eduardo Brito','Cíntia Rocha Vale','Daniel Pacheco Melo','Débora Lins Farias','Diego Matos Cardoso','Eduardo Nogueira Sá','Elaine Cristina Bastos','Fábio Rangel Moraes','Fernanda Queiroz Leite','Gabriel Torres Viana','Giovana Peixoto Reis','Gustavo Lemos Duarte','Helena Barros Pinto','Hugo Cavalcante Neves','Isabela Freire Gomes','Ítalo Sampaio Cruz','Jéssica Moreira Alves','João Pedro Siqueira','Jonas Araújo Bezerra','Juliana Castro Leal','Karina Lopes Viegas','Leandro Monteiro Paz','Letícia Fonseca Brandão','Lucas Barreto Amaral','Luana Teixeira Rios','Marcelo Pires Correia','Mariana Couto Esteves','Mateus Vasconcelos','Natália Gouveia Prates','Otávio Lacerda Mendes','Paula Simões Fontes','Pedro Augusto Lima','Priscila Rezende Costa','Rafael Antunes Bento','Renata Salgado Braga','Ricardo Tavares Luz','Rodrigo Seixas Moura','Sabrina Coelho Dantas','Samuel Ventura Lobo','Tatiane Guedes Vidal','Thiago Bittencourt','Vanessa Albuquerque','Vinícius Portela Rego','Yasmin Carvalho Melo','Wesley Fontoura Dias'];
+const P=NOMES.map((n,i)=>{const m=Math.floor(rnd()*12),d=1+Math.floor(rnd()*28),a=1965+Math.floor(rnd()*38);return{nome:n.toUpperCase(),apelido:i%3?'':n.split(' ')[0],nasc:i===7||i===31?null:new Date(a,m,d,12),conf:rnd()<.55,ativo:true}});
+// garante aniversários próximos
+const near=[1,2,4];near.forEach((k,j)=>{const d=new Date(HOJE);d.setDate(d.getDate()+k);P[j*5+3].nasc=new Date(1980+j*6,d.getMonth(),d.getDate(),12);P[j*5+3].conf=true});
+const tHoje=new Date(1992,HOJE.getMonth(),HOJE.getDate(),12);P[11].nasc=tHoje;P[11].conf=true;P[11].apelido='Daniel';
+
+const DATAS=[[1,1,'Ano Novo','n'],[2,17,'Carnaval','n'],[3,8,'Dia da Mulher','c'],[4,3,'Sexta-feira Santa','n'],[4,21,'Tiradentes','n'],[4,28,'Dia da Educação','c'],[5,1,'Dia do Trabalho','n'],[5,10,'Dia das Mães','c'],[6,4,'Corpus Christi','n'],[6,24,'São João','e'],[7,28,'Adesão à Independência','e'],[8,9,'Dia dos Pais','c'],[8,15,'Assunção','m'],[9,7,'Independência','n'],[9,8,'Aniversário da cidade','m'],[10,12,'N. Sra. Aparecida','n'],[10,15,'Dia do Professor','c'],[10,28,'Dia do Servidor','c'],[11,2,'Finados','n'],[11,15,'Proclamação da República','n'],[11,20,'Consciência Negra','n'],[12,8,'Imaculada Conceição','m'],[12,24,'Véspera de Natal','c'],[12,25,'Natal','n'],[12,31,'Réveillon','c']].map(([m,d,n,t],i)=>({m:m-1,d,n,t,arte:[0,7,9,13,23,24].includes(i)}));
+const COR={n:'#ef4444',e:'#f59e0b',m:'#22d3ee',c:'#8b5cf6'};
+
+let MSG='🎉 Hoje é aniversário de {nome}! A equipe deseja muitas felicidades e um ano incrível! 🎂';let HORA='08:00';
+const HIST=[];(()=>{const ps=P.filter(p=>p.nasc).map(p=>{const d=new Date(Y,p.nasc.getMonth(),p.nasc.getDate(),8);if(d>HOJE)d.setFullYear(Y-1);return{p,d}}).sort((a,b)=>b.d-a.d).slice(0,16);
+  ps.forEach(({p,d},i)=>HIST.push({d,tipo:'Aniversário',msg:MSG.replace('{nome}',nomeC(p)),st:i===5?'reenviada':'enviada'}));
+  DATAS.filter(x=>x.arte).forEach(x=>{const d=new Date(Y,x.m,x.d,8);if(d<=HOJE)HIST.push({d,tipo:'Comemorativa',msg:`${x.n}! Um dia especial para toda a equipe. ✨`,st:'enviada'})});HIST.sort((a,b)=>b.d-a.d)})();
+function nomeC(p){const pp=p.nome.split(' ');return p.apelido||cap(pp[0])+' '+cap(pp[pp.length-1])}
+function cap(w){return w.charAt(0)+w.slice(1).toLowerCase()}
+function prox(p){let d=new Date(Y,p.nasc.getMonth(),p.nasc.getDate(),12);if(d<HOJE&&!(d.getDate()===HOJE.getDate()&&d.getMonth()===HOJE.getMonth()))d.setFullYear(Y+1);return d}
+const diasAte=d=>Math.round((d-HOJE)/864e5);
+
+/* ---------- navegação ---------- */
+const IC={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 3.1a4 4 0 0 1 0 7.8M22 21a7 7 0 0 0-5-6.7"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',cfg:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+const ic=(k,st='')=>`<svg class="i" viewBox="0 0 24 24" ${st}>${IC[k]}</svg>`;
+const PG=[['home','Home'],['users','Colaboradores'],['cal','Datas comemorativas'],['hist','Histórico'],['cfg','Config']];
+let cur='home',soConf=false,busca='';
+function nav(){document.getElementById('nav').innerHTML=PG.map(([k,l])=>`<button class="${k===cur?'on':''}" onclick="go('${k}')">${ic(k)}${l}${k==='home'?'<em>4</em>':''}</button>`).join('')}
+function go(k){cur=k;nav();({home:pHome,users:pUsers,cal:pCal,hist:pHist,cfg:pCfg})[k]();scrollTo(0,0)}
+
+function pHome(){
+  const com=P.filter(p=>p.nasc),hoje=com.filter(p=>diasAte(prox(p))===0),sete=com.filter(p=>{const x=diasAte(prox(p));return x>0&&x<=7});
+  const amanha=com.find(p=>diasAte(prox(p))===1),sem=DATAS.filter(d=>!d.arte).length,semN=P.filter(p=>!p.nasc).length,aconf=P.filter(p=>p.nasc&&!p.conf).length;
+  const pm=MES.map((_,m)=>com.filter(p=>p.nasc.getMonth()===m).length),mx=Math.max(...pm);
+  const lista=com.map(p=>({p,d:prox(p)})).sort((a,b)=>a.d-b.d).slice(0,7);
+  const cov=com.length/P.length;
+  document.getElementById('page').innerHTML=`
+  <div class="card avisos"><h3><span style="color:#60a5fa">✦</span>Central de avisos <em>4</em></h3>
+   ${amanha?`<button class="av" style="border-left-color:var(--rd)" onclick="go('users')"><span>🎂</span>Amanhã é aniversário de ${nomeC(amanha)}<span>›</span></button>`:''}
+   <button class="av" style="border-left-color:var(--am)" onclick="go('cal')"><span>🎨</span>${sem} datas comemorativas sem arte — não vão ser postadas<span>›</span></button>
+   <button class="av" style="border-left-color:var(--vi)" onclick="go('users')"><span>⚠️</span>${semN} colaboradores sem data de nascimento<span>›</span></button>
+   <button class="av" style="border-left-color:var(--bl)" onclick="soConf=true;go('users')"><span>📝</span>${aconf} datas de nascimento a confirmar<span>›</span></button></div>
+  <div class="kp">
+   <div class="card k"><div><p>Colaboradores</p><b style="color:#60a5fa">${P.length}</b><small>cadastrados</small></div><div class="ki" style="background:rgba(59,130,246,.14);color:#60a5fa">${ic('users')}</div></div>
+   <div class="card k"><div><p>Aniversário hoje</p><b style="color:#f87171">${hoje.length}</b><small>${hoje.length?nomeC(hoje[0]):'ninguém hoje'}</small></div><div class="ki" style="background:rgba(239,68,68,.12);color:#f87171">🎂</div></div>
+   <div class="card k"><div><p>Próximos 7 dias</p><b style="color:#fbbf24">${sete.length}</b><small>a comemorar</small></div><div class="ki" style="background:rgba(245,158,11,.12);color:#fbbf24">${ic('hist')}</div></div>
+   <div class="card k ring"><svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="31" stroke="rgba(255,255,255,.08)" stroke-width="7" fill="none"/><circle cx="38" cy="38" r="31" stroke="#10b981" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${cov*194.8} 200" transform="rotate(-90 38 38)"/><text x="38" y="41" text-anchor="middle" fill="#34d399" font-size="17" font-weight="800">${com.length}</text><text x="38" y="54" text-anchor="middle" fill="#64748b" font-size="8">de ${P.length}</text></svg><div><b style="font-size:15px;margin:0">Cobertura</b><small>com data de nascimento</small></div></div>
+  </div>
+  <div class="g2"><div class="card sec"><h3>Aniversariantes por mês <small>${Y}</small></h3><div class="bars">${pm.map((n,m)=>`<div class="${m===HOJE.getMonth()?'now':''}">${n}<i style="height:${n/mx*140}px"></i><span>${MES[m]}</span></div>`).join('')}</div></div>
+  <div class="card sec"><h3>Próximos aniversariantes</h3>${lista.map(({p,d})=>{const x=diasAte(d),pp=p.nome.split(' ');return `<div class="pr"><div class="ini">${pp[0][0]}${pp[pp.length-1][0]}</div><div><b>${p.nome}</b><small>${d.getDate()} de ${MES[d.getMonth()]} · ${d.getFullYear()-p.nasc.getFullYear()} anos</small></div><div class="d">${x===0?'<span class="tag t-rd">hoje</span>':`<b>${x}</b> dia${x>1?'s':''}`}</div></div>`}).join('')}</div></div>`;
+}
+
+function pUsers(){
+  let L=P.slice().sort((a,b)=>a.nome.localeCompare(b.nome));if(soConf)L=L.filter(p=>p.nasc&&!p.conf);if(busca)L=L.filter(p=>p.nome.includes(busca.toUpperCase()));
+  document.getElementById('page').innerHTML=`<div class="tools"><input class="cell" placeholder="Nome completo (novo cadastro) ou busca…" value="${busca}" oninput="busca=this.value;pUsers();const i=document.querySelector('.tools input');i.focus();i.setSelectionRange(i.value.length,i.value.length)"><button class="btn" onclick="addP()">Adicionar</button></div>
+  <div class="chips">${P.length} colaboradores <span class="tag t-vi">${P.filter(p=>p.nasc&&!p.conf).length} a confirmar</span><span class="tag t-am">${P.filter(p=>!p.nasc).length} sem data</span><button style="margin-left:auto;color:${soConf?'#93c5fd':'var(--mut)'}" onclick="soConf=!soConf;pUsers()">${soConf?'Mostrar todos':'Só a confirmar'}</button></div>
+  <div class="card" style="overflow:hidden"><table class="tbl"><thead><tr><th>Nome completo</th><th style="width:170px">Como chamar</th><th style="width:160px">Nascimento</th><th style="width:140px">Confirmado</th><th style="width:60px">Ativo</th></tr></thead><tbody>
+  ${L.map(p=>{const i=P.indexOf(p);return `<tr><td class="nm">${p.nome}</td><td><input class="cell" value="${p.apelido}" placeholder="—" onchange="P[${i}].apelido=this.value"></td><td><input class="cell" type="date" value="${p.nasc?p.nasc.toISOString().slice(0,10):''}" onchange="P[${i}].nasc=this.value?new Date(this.value+'T12:00'):null"></td><td>${!p.nasc?'<span class="tag t-am">sem data</span>':p.conf?'<span class="tag t-ok">✓ Confirmado</span>':`<button class="tag t-vi" onclick="P[${i}].conf=true;pUsers();toast('Data confirmada')">○ Confirmar</button>`}</td><td><input type="checkbox" ${p.ativo?'checked':''} onchange="P[${i}].ativo=this.checked"></td></tr>`}).join('')}
+  </tbody></table></div>`;
+}
+function addP(){const v=document.querySelector('.tools input').value.trim();if(v.split(' ').length<2){toast('Digite o nome completo para cadastrar.');return}P.push({nome:v.toUpperCase(),apelido:'',nasc:null,conf:false,ativo:true});busca='';pUsers();toast('Colaborador cadastrado. Falta a data de nascimento.')}
+
+function pCal(){
+  const com=DATAS.filter(d=>d.arte).length;
+  document.getElementById('page').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px"><div><h1>Calendário de datas comemorativas</h1><div class="sub">${DATAS.length} datas em ${Y} · <span style="color:#34d399">${com} com arte pronta</span> · <span style="color:#fbbf24">${DATAS.length-com} sem arte</span></div></div><div style="font-weight:700">‹ &nbsp;${Y}&nbsp; ›</div></div>
+  <div class="leg"><span><i style="background:${COR.n}"></i>Feriado nacional</span><span><i style="background:${COR.e}"></i>Estadual</span><span><i style="background:${COR.m}"></i>Municipal</span><span><i style="background:${COR.c}"></i>Comemorativa</span><span><i style="background:var(--am);border-radius:50%;width:7px;height:7px"></i>sem arte</span><span style="color:var(--dim)">Clique numa data para ver ou importar a arte.</span></div>
+  <div class="cal">${MESL.map((ml,m)=>{const f=new Date(Y,m,1).getDay(),n=new Date(Y,m+1,0).getDate();let h='';for(let i=0;i<f;i++)h+='<span></span>';
+    for(let d=1;d<=n;d++){const x=DATAS.find(q=>q.m===m&&q.d===d),hj=m===HOJE.getMonth()&&d===HOJE.getDate();h+=`<button class="${x?'f':''} ${x&&!x.arte?'na':''} ${hj?'hj':''}" ${x?`style="background:${COR[x.t]}" title="${x.n}" onclick="verData(${DATAS.indexOf(x)})"`:''}>${d}</button>`}
+    return `<div class="card mo"><h4>${ml}${m===HOJE.getMonth()?'<small>ATUAL</small>':''}</h4><div class="dg">${'DSTQQSS'.split('').map(w=>`<span class="w">${w}</span>`).join('')}${h}</div></div>`}).join('')}</div>`;
+}
+function verData(i){const x=DATAS[i];openM(`<h2>${x.n} · ${String(x.d).padStart(2,'0')}/${String(x.m+1).padStart(2,'0')} <button onclick="closeM()">✕</button></h2><p class="sub" style="margin-bottom:16px">${x.arte?'Arte pronta. Sai no grupo às '+HORA+' do dia.':'Ainda sem arte: nesta data nada será postado.'}</p>
+  ${x.arte?arteData(x):`<div style="width:340px;height:260px;border:2px dashed var(--ln2);border-radius:14px;display:grid;place-items:center;color:var(--mut);text-align:center">Arraste a arte aqui<br><small style="color:var(--dim)">PNG ou JPG</small></div>`}
+  <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px"><button class="btn-g" onclick="closeM()">Fechar</button>${x.arte?'':`<button class="btn" onclick="DATAS[${i}].arte=true;closeM();pCal();toast('Arte importada (simulação).')">Importar arte</button>`}</div>`)}
+
+function pHist(){
+  document.getElementById('page').innerHTML=`<div style="margin-bottom:14px"><h1>Histórico de envios</h1><div class="sub">Tudo o que a automação postou no grupo, com data, tipo e situação.</div></div>
+  <div class="card" style="overflow:hidden"><table class="tbl"><thead><tr><th style="width:120px">Quando</th><th style="width:150px">Tipo</th><th>Mensagem</th><th style="width:150px">Status</th></tr></thead><tbody>
+  ${HIST.map(h=>`<tr><td>${fd(h.d)}</td><td>${h.tipo==='Aniversário'?'🎂':'🎉'} ${h.tipo}</td><td style="color:var(--mut);max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${h.msg}</td><td>${h.st==='enviada'?'<span class="tag t-ok">enviada (auto)</span>':'<span class="tag t-bl">reenviada</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function pCfg(){
+  document.getElementById('page').innerHTML=`<div class="cfg"><div class="card sec"><h3>Mensagem e envio</h3>
+  <p class="sub" style="margin:-6px 0 16px">A arte do aniversário é gerada automaticamente pelo sistema (veja a prévia ao lado). Aqui você ajusta a mensagem que vai junto no grupo e o horário do envio.</p>
+  <div class="fld"><label>Mensagem no grupo (use <span style="color:#60a5fa">{nome}</span>)</label><textarea class="cell" oninput="MSG=this.value;document.getElementById('pv').textContent='Prévia: '+MSG.replace('{nome}','Thiago Bittencourt')">${MSG}</textarea></div>
+  <div class="prev" id="pv">Prévia: ${MSG.replace('{nome}','Thiago Bittencourt')}</div>
+  <div class="r2"><div class="fld"><label>Horário do envio</label><input class="cell" type="time" value="${HORA}" onchange="HORA=this.value"></div><div class="fld"><label>Grupo de destino</label><input class="cell" value="Equipe · Avisos gerais" readonly></div></div>
+  <div class="r2"><div class="fld"><label>Avisos (comunicados)</label><input class="cell" value="Mesmo horário, quando houver" readonly></div><div class="fld"><label>Rodada da automação</label><input class="cell" value="A cada 24 horas" readonly></div></div>
+  <button class="btn" onclick="toast('Configurações salvas')">Salvar</button></div>
+  <div><div style="font-weight:600;margin-bottom:10px">Prévia do card</div>${arte('Thiago Bittencourt')}<p class="sub" style="margin-top:12px;max-width:340px">É assim que o card sai, automático, para cada aniversariante (exemplo: "Thiago Bittencourt").</p></div></div>`;
+}
+
+/* ---------- artes ---------- */
+function arte(nome){return `<div class="art">
+ <svg viewBox="0 0 340 425" width="340" height="425" style="left:0;top:0">
+  <circle cx="300" cy="372" r="46" fill="#cfe3f6"/><circle cx="258" cy="398" r="34" fill="#dcebf9"/><circle cx="320" cy="320" r="26" fill="#e3effa"/>
+  <ellipse cx="40" cy="120" rx="34" ry="42" fill="#d6e8f8"/><path d="M40 162q6 30-4 60" stroke="#a7c5e4" fill="none"/>
+  <g transform="translate(14 330) rotate(-12)"><rect width="74" height="58" rx="4" fill="none" stroke="#7aa6d1" stroke-width="2.4"/><path d="M37 0v58M0 22h74" stroke="#7aa6d1" stroke-width="2.4"/><path d="M37 0q-18-22-26-6 6 8 26 6zm0 0q18-22 26-6-6 8-26 6z" fill="none" stroke="#7aa6d1" stroke-width="2.4"/></g>
+  <path d="M300 150q24 40 6 90" stroke="#5b8ec4" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g transform="translate(130 128)"><rect x="6" y="34" width="68" height="44" rx="6" fill="none" stroke="#1e3a5f" stroke-width="2.4"/><path d="M6 46q11 10 22 0t22 0 24 0" fill="none" stroke="#1e3a5f" stroke-width="2.4"/><rect x="0" y="78" width="80" height="6" rx="3" fill="#1e3a5f"/><rect x="37" y="14" width="6" height="20" rx="2" fill="#5b8ec4"/><path d="M40 2q6 6 0 11-6-5 0-11z" fill="#f59e0b"/></g>
+  <path d="M128 312q30-14 42 4t44-6" stroke="#1e3a5f" stroke-width="1.6" fill="none"/>
+ </svg>
+ <div class="ttl">PARABÉNS</div><div class="nm">${nome}</div>
+ <div class="tx">Desejamos a você um feliz aniversário, com saúde, conquistas e muito sucesso nessa nova etapa. Que este novo ciclo seja de grandes realizações!</div>
+ <div class="ft">com carinho, da nossa equipe</div></div>`}
+function arteData(x){const c=COR[x.t];return `<div class="art" style="background:linear-gradient(160deg,${c}22,#fff 60%)"><div class="ttl" style="font-size:44px;top:120px;color:${c}">${x.n}</div><div class="tx" style="top:58%">${String(x.d).padStart(2,'0')} de ${MESL[x.m].toLowerCase()} · uma data para celebrar juntos.</div><div class="ft">da nossa equipe para você</div></div>`}
+
+/* ---------- simulação do envio ---------- */
+function simular(){
+  const com=P.filter(p=>p.nasc),alvo=com.find(p=>diasAte(prox(p))===0)||com.map(p=>({p,d:prox(p)})).sort((a,b)=>a.d-b.d)[0].p;
+  const nm=nomeC(alvo);
+  openM(`<h2>Simulação · rodada diária das ${HORA} <button onclick="closeM()">✕</button></h2><p class="sub" style="margin-bottom:18px">A automação roda uma vez por dia, confere a lista e posta sozinha no grupo da equipe.</p>
+  <div class="flow"><div class="steps" id="steps">
+   <div class="st"><span class="n">1</span><div><b>Confere a agenda do dia</b><br>Aniversários, datas comemorativas e avisos.</div></div>
+   <div class="st"><span class="n">2</span><div><b>Encontra: ${nm}</b><br>Data de nascimento confirmada.</div></div>
+   <div class="st"><span class="n">3</span><div><b>Gera a arte com o nome</b><br>Mesmo modelo, nome trocado na hora.</div></div>
+   <div class="st"><span class="n">4</span><div><b>Posta no grupo</b><br>Arte + mensagem, sem ninguém apertar nada.</div></div>
+   <div class="st"><span class="n">5</span><div><b>Registra no histórico</b><br>Com data, tipo e situação do envio.</div></div>
+  </div>
+  <div class="chat"><div class="sc"><div class="hd"><div class="gi">EQ</div><div><b>Equipe · Avisos gerais</b><small>48 participantes</small></div></div>
+   <div class="bd" id="bd"><span class="day">HOJE</span><div class="bub"><div class="who">Coordenação</div>Bom dia, pessoal! Lembrando da reunião de segurança às 9h. 👷<small>07:42</small></div></div></div></div></div>`,940);
+  const st=[...document.querySelectorAll('.st')];let k=0;
+  const tick=()=>{if(k>0)st[k-1].classList.replace('on','ok');if(k<st.length){st[k].classList.add('on');if(k===3){const b=document.getElementById('bd');b.insertAdjacentHTML('beforeend',`<div class="bub me"><div class="mini">${arte(nm)}</div>${MSG.replace('{nome}',nm)}<small>${HORA} ✓✓</small></div>`)}
+    if(k===4){HIST.unshift({d:new Date(HOJE),tipo:'Aniversário',msg:MSG.replace('{nome}',nm),st:'enviada'})}k++;setTimeout(tick,900)}else{st[st.length-1].classList.replace('on','ok')}};
+  setTimeout(tick,300);
+}
+
+/* ---------- util ---------- */
+function openM(h,w=420){const m=document.getElementById('mod');m.style.maxWidth=w+'px';m.innerHTML=h;document.getElementById('ov').classList.add('open')}
+function closeM(){document.getElementById('ov').classList.remove('open')}
+let tt;function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2400)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+document.getElementById('hoje').textContent=HOJE.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+nav();pHome();
+</script>
+</body>
+</html>
