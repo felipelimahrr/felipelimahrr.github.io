@@ -182,7 +182,6 @@ window.SITE = {
     // Vídeos verticais. Tocam ao passar o mouse (no celular, ao rolar).
     // Clique abre em tela cheia, com som. `semSom: true` deixa o vídeo sempre mudo.
     itens: [
-      { cliente: 'Trapiche', video: 'assets/videos/trapiche.mp4', poster: 'assets/videos/posters/trapiche.webp', semSom: true },
       { cliente: '@esteticamarlapinho', video: 'assets/videos/esteticamarlapinho.mp4', poster: 'assets/videos/posters/esteticamarlapinho.webp' },
       { cliente: '@jleducacional', video: 'assets/videos/jleducacional.mp4', poster: 'assets/videos/posters/jleducacional.webp' },
       { cliente: '@alphathermeng', video: 'assets/videos/alphatherm.mp4', poster: 'assets/videos/posters/alphatherm.webp' },

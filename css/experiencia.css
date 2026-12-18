@@ -227,3 +227,7 @@ html.in-video .grain { animation-play-state: running; }
   .cb__post { aspect-ratio: 9 / 16; border-radius: 8px; }
   .cb__post[data-more]::after { font-size: 1.125rem; }
 }
+
+/* Celular com a demo rodando: tira as camadas decorativas para sobrar memória */
+html.demo-on .codebg, html.demo-on .grain { display: none; }
+@media (max-width: 760px) { .demo__screen .demo__frame { width: 1024px; height: 640px; will-change: auto; } }

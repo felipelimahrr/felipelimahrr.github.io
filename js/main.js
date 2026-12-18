@@ -333,6 +333,9 @@
 
   /* ---------- Janela na página ---------- */
   function demoWindow(p) {
+    // celular: a demo roda numa tela menor (metade dos pixels), mais leve para a memória de vídeo
+    const W = isPhone() ? 1024 : DEMO_W;
+    const H = isPhone() ? 640 : DEMO_H;
     const poster = (p.imagens || [])[0];
     const screen = el('div', { class: 'demo__screen' }, [
       poster ? el('img', { class: 'demo__poster', src: poster.src, alt: poster.alt || p.nome, loading: 'lazy', decoding: 'async', width: DEMO_W, height: DEMO_H }) : null,
@@ -362,11 +365,11 @@
     let ready = null;
     let tour = null;
     const fit = () => {
-      if (frame && !screen.classList.contains('is-touring')) frame.style.transform = `scale(${screen.clientWidth / DEMO_W})`;
+      if (frame && !screen.classList.contains('is-touring')) frame.style.transform = `scale(${screen.clientWidth / W})`;
     };
     const load = () => {
       if (ready) return ready;
-      frame = el('iframe', { class: 'demo__frame', title: `${p.nome}, demonstração`, tabindex: '-1', width: DEMO_W, height: DEMO_H });
+      frame = el('iframe', { class: 'demo__frame', title: `${p.nome}, demonstração`, tabindex: '-1', width: W, height: H });
       screen.prepend(frame);
       fit();
       ready = loadFrame(frame, p.demo).then(() => screen.classList.add('is-live'));
@@ -386,6 +389,7 @@
       frame.remove();
       frame = null; ready = null;
       screen.classList.remove('is-live', 'is-started', 'is-active', 'is-touring');
+      document.documentElement.classList.remove('demo-on');
     };
     if (isPhone() && 'IntersectionObserver' in window) {
       new IntersectionObserver((en) => { if (!en[0].isIntersecting) unload(); }, { rootMargin: '150px 0px' }).observe(screen);
@@ -405,12 +409,13 @@
     const startTour = async (reload) => {
       screen.classList.remove('is-active');
       screen.classList.add('is-started');
+      if (isPhone()) document.documentElement.classList.add('demo-on');
       frame && frame.setAttribute('tabindex', '-1');
       await load();
       if (reload) await loadFrame(frame, p.demo);
       if (!p.tour) { explore(); return; }
       tour = runTour({
-        host: screen, frame, W: DEMO_W, H: DEMO_H, steps: p.tour, maxZoom: isPhone() ? 3.4 : 1.7,
+        host: screen, frame, W, H, steps: p.tour, maxZoom: isPhone() ? 3.4 : 1.7,
         onEnd: () => {
           tour = null;
           if (unloading || !frame) return;
