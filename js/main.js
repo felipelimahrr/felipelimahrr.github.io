@@ -133,10 +133,28 @@
   // Carrega (ou recarrega) a demo e espera ficar pronta.
   function loadFrame(frame, src) {
     return new Promise((resolve) => {
-      frame.addEventListener('load', () => resolve(), { once: true });
+      frame.addEventListener('load', () => { if (isPhone()) liteDemo(frame); resolve(); }, { once: true });
       frame.src = src;
     });
   }
+
+  // Celular: o navegador trava (tela branca/preta ou aviso de erro) com os efeitos de vidro,
+  // desfoques e animações das demos. Aqui a demo roda numa versão leve, com o mesmo conteúdo.
+  function liteDemo(frame) {
+    try {
+      const d = frame.contentDocument;
+      const w = frame.contentWindow;
+      if (!d || !d.head) return;
+      const st = d.createElement('style');
+      st.textContent = '*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;'
+        + 'animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}'
+        + '.bg-stack,.bg-spotlight{display:none!important}';
+      d.head.append(st);
+      d.querySelectorAll('body *').forEach((e) => { if (/blur|drop-shadow/.test(w.getComputedStyle(e).filter)) e.style.filter = 'none'; });
+    } catch (e) { /* demo de outro endereço: segue sem ajuste */ }
+  }
+  // só um sistema aberto por vez no celular
+  const demoUnloaders = [];
 
   /* Motor do passo a passo. host = caixa onde a demo aparece; frame = iframe (mesmo site). */
   function runTour({ host, frame, W, H, steps, maxZoom, onEnd }) {
@@ -314,12 +332,17 @@
 
   function openDemo(p, from, withTour) {
     demoReturn = from || null;
+    if (isPhone()) { demoUnloaders.forEach((u) => u()); document.querySelectorAll('video').forEach((v) => v.pause()); }
     $('.demo-modal__title', demoDlg).textContent = p.nome;
     if (typeof demoDlg.showModal === 'function') demoDlg.showModal(); else demoDlg.setAttribute('open', '');
     document.body.style.overflow = 'hidden';
     if (lenis) lenis.stop();
     if (withTour && p.tour) modalWithTour(p);
-    else demoStage.replaceChildren(el('iframe', { src: p.demo, title: `${p.nome}, demonstração` }));
+    else {
+      const f = el('iframe', { title: `${p.nome}, demonstração` });
+      demoStage.replaceChildren(f);
+      loadFrame(f, p.demo);
+    }
   }
   $('.demo-modal__close', demoDlg).addEventListener('click', () => demoDlg.close());
   demoDlg.addEventListener('close', () => {
@@ -391,6 +414,7 @@
       screen.classList.remove('is-live', 'is-started', 'is-active', 'is-touring');
       document.documentElement.classList.remove('demo-on');
     };
+    demoUnloaders.push(unload);
     if (isPhone() && 'IntersectionObserver' in window) {
       new IntersectionObserver((en) => { if (!en[0].isIntersecting) unload(); }, { rootMargin: '150px 0px' }).observe(screen);
     } else if ('IntersectionObserver' in window) {
